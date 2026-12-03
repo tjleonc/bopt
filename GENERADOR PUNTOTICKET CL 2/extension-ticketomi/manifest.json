@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ticketomi",
+  "description": "Recibe sesiones de fila compartidas desde ticketomi",
+  "version": "1.0.0",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["http://localhost:3847/s/*", "http://127.0.0.1:3847/s/*"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": ["cookies", "storage", "scripting"],
+  "host_permissions": [
+    "http://localhost:3847/*",
+    "http://127.0.0.1:3847/*",
+    "https://*.puntoticket.com/*",
+    "https://puntoticket.com/*",
+    "https://*.queue-it.net/*"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

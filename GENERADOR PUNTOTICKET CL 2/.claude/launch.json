@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "puntoticket",
+      "runtimeExecutable": "./generator.exe",
+      "runtimeArgs": [],
+      "port": 3847
+    }
+  ]
+}

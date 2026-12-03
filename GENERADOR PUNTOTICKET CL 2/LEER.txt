@@ -1,0 +1,68 @@
+Gracias por usar el generador de filas para QUEUE-IT
+
+El generador fue probado solamente en Chile (Drops, Bold, Puntoticket, Ticketmaster CL), no podemos asegurar su funcionalidad en otros países pero deberían funcionar de manera similar ya que son la misma empresa Queue-IT, esta prohibida la distribución de este producto sin autorización del dueño.
+
+Cualquier contacto, sugerencia, hablen directamente en instagram a:
+
+@daniferzz_
+@rebelnotify
+
+Este generador fue desarrollado por Volt y Dani para Rebel Notify.
+
+
+------------------------------------------------------------------------------------------------
+
+INTRODUCCION
+
+Tu habrás recibido 3 o 2 archivos, este es para puntoticket ya que el link de la api al que se la hace solicitud es para puntoticket, el otro archivo que indica "Generador Drops" ese es el que se usa para Drops, en cualquier caso te dejo los links de las api las cuales son lo único que cambian entre un archivo y otro, si deseas usar este archivo de puntoticket para drops, solo basta ir a main.go y buscar este link: 
+
+"https://queue.puntoticket.com/challengeapi/recaptcha/challenge/"
+
+Que es el de puntoticket, y si lo quieres para drops o bold, lo cambias a:
+
+"https://yaneken.queue-it.net/challengeapi/recaptcha/challenge/"
+
+
+MODO DE USO
+
+Para hacer correr correctamente el código, en cada fila debes cambiar los parámetros en settings.json del archivo, Queue_url debe ser cambiado al link de la fila que se quiere ingresar, al igual que sus parámetros (en nuevas actualizaciones pensamos que con solo el link poder hacer reverse engineering para poder obtener esos parámetros de manera mas automática.
+
+QueueFilter es el filtro desde que numero el generador enviara el webhook a discord, ejemplo desde 7000 para abajo sera enviado en este caso, TaskCount es la cantidad de sesiones o tasks que quieres ingresar en la fila, en este caso 1200 sesiones serán ingresadas a la fila.
+
+----------------------------------------------------------------------------------------
+
+DICCIONARIO DE SETTINGS.JSON
+
+
+capMonster_api_key": Key de Capmonster
+
+"webhook_url": Aca va el webhook de discord al cual irán los mensajes  
+
+"log_mode": true, este es el registro de la fila
+
+"queue_url": LINK DE LA FILA CON ""
+
+"layout_name": Parámetro de la fila que se consigue en código fuente haciendo click derecho a la pagina "código fuente" y buscar layout_name
+  "layout_version": Parámetro de la fila que se consigue en código fuente haciendo click derecho a la pagina "código fuente" y buscar layout_version
+
+"thumbnail_url": "https://www.recetadrops.cl/img/Isotipo.png", Imagen que quieres que se vea en el webhook
+
+"queueKey": El Hash del Codigo fuente de la fila, solo abre el buscador de chrome, escribe "Hash" y debe aparecer un parámetro como este "3XHdrmvs7nVSZ/NBAHobixWTQVUTS8knv/3ql/xzQms="
+
+"eventId": "drops254", EventID que se consigue buscando EventId en el código fuente de la pagina de queue-it
+
+"param": "&cid=es-CL", No tocar
+
+"challenges": ["recaptcha","proofofwork"], Esta es la seguridad antibot de la fila
+
+"startTime": null, a que hora empieza la fila por lo general poner null
+
+"queueFilter": 9000, el filtro desde que numero empezara a enviar webhooks
+
+"taskCount": 10, la cantidad de tasks o sesiones que se crearan para ingresar a la fila
+
+
+
+ES REQUISITO EL USO DE PROXIES YA SEA SMARTPROXY (RECOMENDADO) O OTRO, AL IGUAL QUE CAPMONSTER
+
+Disfruta!

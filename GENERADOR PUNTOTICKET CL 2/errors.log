@@ -1,0 +1,347 @@
+[2026-11-19 12:48:12] Task#3 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:12] Task#19 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:12] Task#15 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:12] Task#14 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:12] Task#5 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#7 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#8 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#13 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#18 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#17 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#6 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:13] Task#2 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:14] Task#1 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:14] Task#20 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:16] Task#11 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:16] Task#12 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:16] Task#10 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:17] Task#9 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:17] Task#16 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 12:48:18] Task#4 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-19 13:25:56] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:56] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:57] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:57] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:57] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:57] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:57] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:58] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:58] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:58] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:58] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:25:59] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:26:04] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:26:14] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:29] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:29] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:29] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:30] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:31] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:31] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:31] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:31] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:31] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:31] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:32] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:36] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:39] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:29:49] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 13:38:36] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/UHk69pMDJUNEmM_8ct1WtwSwYhxatsv01lTKp4XsVKH4ugI13RArzPD0uAMb1swEGH2mOXWBvZmKAOfKTqwNqC02D55wCC8Pu3YHl-xL8JGL: 
+[2026-11-19 13:38:36] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/228B6ZggG1QWx_HAK2hDPK-f3uPiJO9TAqLwI3XiXu4P6A8LFu84STyW05mKM_FTS4Hcs3og6GM2wcQ0x5Qkv_0fPdSs3tUIdp0wexGyrWOr: 
+[2026-11-19 13:38:36] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/RxQVTMJYW-YFAInKiXOZs9VTHVwEQfspregGbzgKh7M36wRwS1_uXVA1pJ6VY16rqJRIcJWEYWNj_PmUvO90M2zrpXhYzIeYtIpbHd7h6j5X: 
+[2026-11-19 13:38:36] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/eNS3LnZpfsXVpISuQcoZ7YYHITbkyyJPSHmA_8v6LB20T0hDIMNb6FXc-RgP8gdydB21EYuF6-yuoe9ebInMlceC6TRP_tDpB7AnYdPiIMVs: 
+[2026-11-19 13:38:36] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/cm4YtTkIM4c3XECxlyZ3NnmlJxdfgvwv_30lo91mAdK8kyhQ2YILdneEVCm7Irmltq3xGYZHhJIKpcYoFaUOqNsd_F_dpHf9TeSwTW2dTPNd: 
+[2026-11-19 13:38:36] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/CyPXa4Ym3NVFsbiAXTqY-zcm1CHlel35weDWhJpUOaunGN_2p7cH40afkkZdIgNmvpR9XxxcNkM261VHEc2OhldP9R8v2LxjpMbux1NC9CPV: 
+[2026-11-19 13:38:36] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/iFa68GxxZNLDInSJbeMJSo4a4LIeprKDQaYwr7Mg9Uc-dLKOPxH1lCD9XNWPdCtJ1aFcPmH0HozLKpINg4jlA5nIO_x_5lu7NMN3Y8a1pG5Y: 
+[2026-11-19 13:38:36] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/4tDz9_P4hPhGhxTZNYClHiyZbWespwTEU1yaqrkCRaCwANpt7NwABKQjybHimr-Qr_22mBxuG3yTs8Ny2ruEF9QKHwdevkxaXe63Q-ElVPEe: 
+[2026-11-19 13:38:37] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/ccCgBUTjmB7V8xGeU5HAfyhXLJ3DhttXZiU_86yuPFhVGVQkvkimMzNXGBqx5y-SvLtQcU6S5qcWJ_pzKezWdBsMNXLXHObnnOf7qkx4KeHA: 
+[2026-11-19 13:38:37] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/jyxDAWOoVjqrkB0VSr5HGyxiYwxG0sQlVVIV_CogBb3KIWTQw3GNbDN4cXUzrXeN_2YZr4UBO7KuRmknZKl_A9-Flfwm5ueUUy5bCO9FfXD3: 
+[2026-11-19 13:38:37] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/FTAIqHPtiROt6baTuS8xXCx1iOKDR9S8Dd_0XQQnX8Jb8kUKpP11_K126CxR35juOLnHBp2aovw455TIgsVuYkSa8ZxnO_LIamDQowjpTeNY: 
+[2026-11-19 13:38:38] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/rsSGwnAFM2Dxw-AwzqC8LA9rfDHFw8DLnEOUK6F_O1BytNkxrpQl8IHHVQQMKUq81UpKJPmasEUUkhJI64S0HFcJhp5RrfBwPafCcht2pTOy: 
+[2026-11-19 13:38:38] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/6lCDPPsmLO6jzdNqhJUyTGPfwSQzxYV7L--rPMuqYVzxOtbaPha6yzaVp6p3F19uYZQEEcJ5xTH9FFnTOKVMpAsR1eW-S8ycKw6UBusuVPm_: 
+[2026-11-19 13:38:38] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/y8x6hKux4U_w5YFvq-6EzEc7Gg2S3XJjBz-EY17_CQhu0S6f4wqrII5K3RtiUNro1syxT0YyrliuUCATc3m7EpssTZlG5-ikPwGuMjoQ_UUN: 
+[2026-11-19 13:38:38] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/P30UnZrSRB9l-HyY8CrHK1Hpy9E60GEayAtPqFf6QbeC9Z8hSKDZCNgViZ51fpHUFdqpTuojES9Xy599pVuAfjXssyN01Y6yrcdw_3QIpUTe: 
+[2026-11-19 13:38:38] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/_tY9UsTBF47-WjW-8_lHsnVkuJrU2YMSrZCJWoUuW2VW6wjy7QhSie0cC8dyUwD756TiDn0uEYDO17NT7vdB6J3f1og5Oo_40zCxkzm73QKh: 
+[2026-11-19 13:38:44] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/v4MLWlF87RBaEN50L9Xs5T19CmOMk4WEEatEOKc8el1so70tQeNTKHgmk3M41X5Bqp6usAW1Epci5CztEFBwnodVE3NsvmBm7LPEDdZdcU6T: 
+[2026-11-19 13:38:44] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/YdTrHAO_O0OS0X4VvHvg50BDn4Brz4dGPl4etnNElW2Drxw5DpdqRCeXYCB8WR9sQXL39EtbZ-RJdATLaUFvoSQYUvF-9CUbnmSS3uvGOvVW: 
+[2026-11-19 13:52:49] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/em-XMAcyG0LYJ2y4c8xE2UFeFI0qwBDL7ZuQxivsha1tlbZS0R9SRMJpUH31XXI_RAZdVbAxvrqbs0B4jlUtyCtj00yoMBN-4MNvK728y4gV: 
+[2026-11-19 13:52:49] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/3jGt0d_dW3AiIbTtu_94qzKEaDpcUKdsFnEVVM8EXzf7LuLBlg2GdiQF_zoMyqcCyGD7Yjd0yWoFeC9xfVRW48NsfgjGLuVklexRcelNFRXM: 
+[2026-11-19 13:52:49] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/U25k0Pi7jbcSaTgm5BV06GyOVv6S6zdCRoqf5L9ALtyqLgk5zBgQ6gH8TZSS70TCvyLfiAQdCvuDhEN1ZNWB65yrQOev11btvCL6X_FTNaKC: 
+[2026-11-19 13:52:49] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/Lh1ELTyzwKwXAQxe4YoA5pYFqRiiEVhKIOzUmSPgAaLzJtIZpQIK24UM81-gQQa0DSHoveaZoCeTYgBe6GTWtyhM7Ms150DsjIBHKbvVQXYN: 
+[2026-11-19 13:52:49] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/9PIwJ23u2oK4UkIhxht1OhiFAWch5KyCmSt2FuY42Mz-_KoqVqmMewJxfQTsuyt76z2e9e_prmbrH9iX1Pti1TbpNnzze-vV9czTSKxsM9pv: 
+[2026-11-19 13:52:49] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/LBBo_6XeRNGuRpJ7ckoHifFWFxgmzZKYwj9DUYhMo9YFc7UWXP4_cz_p-fR4fLgUXqjjD4BJVozIGYX2f40qm3XlnnoSWnKWzwUUwuOMrhAE: 
+[2026-11-19 13:52:49] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/svc8Qywxof1MjY_cjuj6CjSgaNqlUN1Vfi3OaNGRz1wyDcFasfRSIoFrDTqFUH7jqYC5dUY1EoTI_HxuK3_FzhgKZbcg1ixOiJ1GYkkbdB5K: 
+[2026-11-19 13:52:49] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/eusyQvLQT1DcHeG1ZdxmsPTbBLNibtsMDjEmHwudfT-PjbSa-wSWTei9JLHGBgpmAiTgIZWt1kMcVkGM9HNag4h5oX1lUNBa06uvm4BeWuGe: 
+[2026-11-19 13:52:49] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/LorxRtpS2CwjXHKTFmv7M2oTq-nL-8pLpC_TohaAg-BKIX1H1OYi4v0l7x6X87qwOcIvOyYUPL0pqp6Y4PoiUiOdWDdUgPLrxen-iMJ2Amj3: 
+[2026-11-19 13:52:50] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/CHGafJLbyUnGiWUWkRP72upWuVzFyoKnM8O9TG9S6GKIDOXYJuiyQx4cCvLGuS7dx2jDgbyh4OlYCa2CuqCgblX5figYm_A5krpj9DVmJXVj: 
+[2026-11-19 13:52:50] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/dfc0z6-2EggwrAuyXwzgP7JGrMjwXvd2nXV8Mfe2Ddop94SeHxHcuRFgGI0kBbkgzU9WcHzqTlabd29AC7AbouTYB_z829_kDe8Nu36oIX_1: 
+[2026-11-19 13:52:50] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/TxIdP1lOLUqKIews8_j6jGE8ZU0FLOQq0dFB1ISTBbz-JYpu_X3Cmc5iR6oz0y1FhFL74OtAH_hpuwZlvhT892cncbml_bzrbwmbhzPwDSh-: 
+[2026-11-19 13:52:50] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/uvkMlKxcoe-8eHi6eB0z0l90UrG9q7gBk-vCew3Rr6oEMifnjOxZDqJkrqmbUgcERkl-7s3o5Kd33lOdmIdoIPSU-6N3dQviYhrenUR24pd0: 
+[2026-11-19 13:52:51] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/9FWdFg9i92ZZRgWSK_JqaS9CjSdGA4bW_tWdo2DHRyATprDiSzZWu_twtOYC1C3lSCnV8UVos4ietndVWxoF0Q17NxUUem3hRkcOHTHr4F8q: 
+[2026-11-19 13:52:51] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/zsmrM94U7TBgV4GwwFW6UDGli0VP6VYod96VHl0Gpp2pqXyjmKjocY4VUEIqR-Cx_AVSGpYHU7wbmia6o_Nex581DWV95B8VjDYAo-vvvOxI: 
+[2026-11-19 13:52:51] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/y8LuIlMrF6NAiVFdWDF0ADI7ZH3KgxECoDgD8JD-JO9hkqcBMcFHOqJp_kv8Cie0V-RgcOiGAAoMtlaqGYiFOHZtC3kkiEKKy7xYv8WGVxVT: 
+[2026-11-19 13:52:51] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/bVA8mFePtY5FhaZNYaNWTcz2jyeEL5BGTzvy8kiaQJmjrJd5x2bdoloqD2Y4BQXHXbYOJ7ntiFF6LUY8M7pvo0_Plt5ayfBmkUf55HpSuvTd: 
+[2026-11-19 13:52:53] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/QBYwMEwt9uLVVtvYHo8IhkK4jqUPf7ORxQGX-rDN-ykp8jazLT0lCNi-3FJ8vkpzuQzn2-bGvDDt7-s40PiBKvKGlf6e9jL5OamhQLbTOq5w: 
+[2026-11-19 13:52:53] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/kEcz75JUFo08zje1izPtNatc0UDSswGrDNwHEjbGEIZhruZhfNgq8fvYEi6d_gFCkZNSTaOXZEk6N2hWkXKFkkcLZ6lQvmZ8ji41Ki8dc95o: 
+[2026-11-19 13:52:56] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/vE1CBJv8glhb8woPZOSEVsrCCi5vurVmkTCDs406ATMmBZSlBoFIrBy6q-pTtXZAJTBiNtcg804nhqdZIKOcneEsrJ77FR40783LtuwsReyt: 
+[2026-11-19 13:53:57] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/JRi4tY5Ewq8oUqCZGPpbFlQBKV5ZWsmu0yKnLTn496M6PgLbJQY5L7ypuyVZLf-hpAJhfqSjG3PRu9hWDlPvREYmx1Moi3o3oUA4dyYnqvCm: 
+[2026-11-19 13:53:57] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/8_r3BtA5pZ56cyMbniP6KLBP10cDpte8NAGPjoZKCtv_qRrE_InykczQ-JcCw7qd7tdEb1g5AHlsd9m0ydDv7g_PbS2p1UNlBIZgfIMU8o7x: 
+[2026-11-19 13:53:57] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/5_8pf1_5u67j4O0auwOO2hWzLti836L-_nLg7JntU43d1vQnDjFW985Z52USnu22pscqs7RVJftDMnbEbbKcx2PFgZR8shWec13dXSkKcuNv: 
+[2026-11-19 13:53:57] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/NJryDv7m4J8x9GxhRwPCkxltAvH3TsHgjnJVyhdSKhVVcZkICfMJhQQm56fRwZbf0A5ebzrRMu5E9ww-IY07O5njBXXQajC_4GMVXPW0wO3P: 
+[2026-11-19 13:53:58] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/JTft2F4EjMeIQ5v2gpB9Ia3nw8tFFYe8RNjSdO-kQ7R51WpBjzax98YhHS3eSqu4fsZuGTkG3xSb6GUK55jyLQfEDouwTNB_4X-27DE5Mk2_: 
+[2026-11-19 13:53:58] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/jWSa4yAMrB94XEoq-O7toYwcs5TqsjTZhdp_Ohy4ycrhyZuM4BF5YCC8X0Y3EDIv4aniX7uGcjOlbAnKewkqH6-odm5_yFmIiowpbeL9Fk3u: 
+[2026-11-19 13:53:58] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/2kCicHnf0T7re_42Ypkekl_4jG3f41rTSieg597zjXCxl1B3wlZQZbu3gnlJqy3qhcv30A_Ozhnuq2Rmgtqbomhv2h21jzg0GoBKWAR3N_d6: 
+[2026-11-19 13:53:58] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/2QKP3wCMY2gkfhidvzaNWZilD-H-FdGGcuWFJPh2ZQYPSSWOq-uMj1KzsudVyLYYhYsyymqnCXKtgxZd8Qa8yD1T2zxhTXtSysO6fE3qy0qy: 
+[2026-11-19 13:53:58] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/CyDFrzSD1T_NG20RmJTvpkA_nX3WzuMLg61Bq-YqQUtTBqawrMJjd-bE4r5kUvXpmHr5RV6aFc-VDuHeZEW_gMzQ9dAiSRe7icBxrBUU8Xbd: 
+[2026-11-19 13:53:59] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/D8AZYBUqA3Z1oZzXQL7iQYmy3oOQu4nCxn_RUHy5q3a3yAlRw7gLDvOdPtrxl65yaragGma7XX9taGcjBGGgN1E6PutAsDwK5lDK0-XP9SMp: 
+[2026-11-19 13:53:59] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/tTeCaTfV_OHdEQe0kcGDQx8PMdUat8FlEa6nJmCY50G4VBqf4bPxpD1sgQWOA4IMIcv1jiDYC_ePZeGcNSkGkvht3sjzK6L41UFvhBYJbZR5: 
+[2026-11-19 13:53:59] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/z0yFBKyn6ukQXQj_j_umikcAI25qokHAxLatFx10_As39fg3Fc4rJUK5mCKTPGDXowHOMylIzQyRGaanCGbVTC4s9MeAlWTaxdD1uRUo23UB: 
+[2026-11-19 13:53:59] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/DcRt38_d7iqh9LrqVZIJ_XYDpeTBH381kDtsKF-NuTiQvSM3HIUoojxnvpKqkc0s2JMCuEiEP-D8sxVOIlEn99-2jPbMJzqbNEE0NTePa4IL: 
+[2026-11-19 13:53:59] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/j5i8vgZg-hiYcPG2qsmfKTI_gE9G9D6YeBszBs4H8E2-LKnchqjro3WgmBYssWnfRos9OTFkNO9GJlLegsK-WBcwNj8V1wSeFAc8FaSko8pk: 
+[2026-11-19 13:54:01] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/SFcMwm6bpfWsM3ouXRPAAxeyLeB8iBNTUMZg3Mz4SzNH7Ou2hvmZTdlhK9PhZ-OebENX_REr8DJJsckYY2k4msSms8YEzSVkKIctfudfHcSz: 
+[2026-11-19 13:54:01] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/oEYJdevocJTleMkru-rWphE0K0LGMfy9XGhD0OdoabEXLOlaNDyRwLxf4r_GVIiB0dpTQQaGmQnC44oJ0EGeXpSD9IO97c1mUXQL32n1jFlU: 
+[2026-11-19 13:54:02] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/Ki3ar0Lxe62welkh8MZ1gltu1hjXLwCTS6TTqO6jpMohpFFjFScvkEwRRRQW_y0mP-X3ogQ2oSX-J_1W1Zv9AK589KdPoNUvOnIhqZvQ7Dou: 
+[2026-11-19 13:54:03] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/-dtZPFOHXcdaIEZfBLOfm0gqwz8c-3nNzqjmLlsYlINcePIGyfvTOLggUali4SGZnLnt6eftrSqGCp1jkLTsHi5xP3f5JaPt_gTi0m5GN82H: 
+[2026-11-19 13:54:10] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/4XoimI15Bly6Oi34BroSTK_XhTNCzEWEKhy7h0Tkop6EJXhevFHY8jTwt_yrHdCLHSKVrvFF0oZQG5S-JXiimr65-uiQ2ls3xiJqen9GOXLI: 
+[2026-11-19 13:55:58] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/CEoS-fZ_wsZ3ERwAGTsOhwxJXR1Evne1bL-Jm63TSMUndBM__L36qz2wBoM1kFyZfxOD4UllO27M88IfEFejvLX7kQyO5GQUeiDyzVrg0BCu: 
+[2026-11-19 13:55:58] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/sX_RGM1sLRuYTlERMdzusMNdpQBN3rOZnJqjM9GNtu-v6Jt3a9LYGXtd0bXtUQZ8eEkWXl7iPUq86iOKi2Op27gxj0wLBjYUT8cRUmwWAQLa: 
+[2026-11-19 13:55:58] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/2dzg90X5svHn9a94xb0fwCt8bfA33OOkwi92bOpTgwV8coW8GqDU6Ea3rv7qqFZRt4owmBqlrgQ4XiXSfGv6FzbJ6pxtBgbXP1di1SImXqfr: 
+[2026-11-19 13:55:58] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/vh-004XFZLf7dKsUiHDjN8-HmiH5GCAQint0bqhYc0l6Ytt9qIv0VxD7It6kMfpYUflLbRgueyimVSKJpFkDyBAo4jFisvE5TrTmTqauxE2q: 
+[2026-11-19 13:55:59] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/zl6uNKi1Qnx9HI5fWI5WDL9YuYAnL-4ZzPNTodZiviYG2t3Sb09fvFhnv8J7g5z5GCFB9jj496kNoEKxh73TUlv-YaI2rH6WSXicHSuo2-oo: 
+[2026-11-19 13:55:59] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/BMB_GlAi5900QvLFSgbTf8nNAjmcGyIOQ6IvhvABzHHmX8wtvBsRiIXPd3CHoPfabgMczFcd7i7kBZBdzemoSIWjcQFuBNX_488aHhYe8E18: 
+[2026-11-19 13:55:59] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/NlYOErD4x66EZhJhaCUbjSNmXK1_OPE4fa-1fohjgXD-o_PPC60JqjDiww2JVIaLWF2tyaPz_fosRC7b_uGYW9caItCgDxbfVrpecwXhkMbj: 
+[2026-11-19 13:55:59] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/oWHhBDBif83wvZ_s69AUZlID8fbVt3vPaAq_tjCbvWGY5FSN7r-DyzETt6zwqREdp0cBXwYIAzEIbJEvk9Ig535o9-iYVLxZ8SQGBqyyGbM3: 
+[2026-11-19 13:55:59] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/CLWvos0qpKM9yFPjNn6hOtJJQnfRnNNVZeH54kus8SI4kQXEOLAFx_Kjp_G_Tvq6GdT8zkhL2YnZbKOOagppvL8kJHLbCNHU8FrUBqjjKnuN: 
+[2026-11-19 13:56:00] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/zzrikPsdWL4vJrrASHhrPPKPVfE7ssNimM1zv3G-E4dArcGM_F38LSG5CjboXedxhmRTCw4NQ3d5vPIsXGeL41vw-L9F1crS_rpsmFR4D7p5: 
+[2026-11-19 13:56:00] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/j0iXjLAFnCUNOmGGeAnjIQ5CgWW6kx3F7904eJO88w73qqtq9iZPS3ETcUvfSZQ2QiYX67880rD0li3MZreamdfcGw6FddZ8tUGaAz2ULYNg: 
+[2026-11-19 13:56:00] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/V3E-sdI5woW7939TxmY48RbwJD4j70kSTtaSNNwiyOCIAMHS00fMFZVwWGnCRUw0Istjy1HfeM_J6jJeX5Z3t3-NLq-xL8FRhvAh1CPhrpbn: 
+[2026-11-19 13:56:00] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/g7H7k466JRExzrT-mR5DRo3SliZNVpN36Z_47MuZb5soxFk55VJhxi69yLV5Q7jFoqMBQChwO0tt-0RDdy47aP5g89jWqLqUkznu0SNnZLYN: 
+[2026-11-19 13:56:00] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/3W6MOQ60GMnkdu0QfP0DT9lIh9nHwe3wlF0NYzGvaOK9_p77eY-uuQj927LpzK4e5WlZzKn8-se3kt_NxiSsq5ZAkNOMHDpuPj7txPKsqUse: 
+[2026-11-19 13:56:01] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/LeS2BnoFojb-fpnu7WPlOUdSwloZVJeT_QnjaYIuBXsot-eoXHLDYAbZlor6vpF3vte1nM__mJ3eVx7n_Jvj1Hsg90gZLl0OoVflVZBC7km8: 
+[2026-11-19 13:56:01] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/kFcIzsxpoUubi-Hsx62YaFCAc7VPoyS6Mpgekt3-JBi1v0oFXCOIBHr-V_Pex8lm4T4IkqogDG68Rw7JBbDKrMa0bGMxg6BTe1gT_ulx1dxd: 
+[2026-11-19 13:56:02] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/ebD_aOvmD_UmDqz-hAlVEv9rQjUTmLMWcsKSTNpa4Rfpw3qjtAhxeHA2DqmNDs63jnBNP7mwemnMgXhOq0h2JZepu-Mrw7yKWePDMdGmFjA0: 
+[2026-11-19 13:56:03] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/s-5zGKcJ2l1p9cUpAmJ__8pJcGefGSH8cmQEfh4xweREF8n8UzlxsnvlWKQvVZgLDNV4UWaoOLnfWlPr3ws2PUdy8ankPNb1JRoJEUy8XWKP: 
+[2026-11-19 13:56:04] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/i5L2qxZ1oAAe-8GbL9vfq4TkiELGdb5L8rjYqW0fbWyORn3tO6ON_L7oHvgZBGRSFZ9jhiYMl_Ukr9BWiwlnDxO1LOzF-pJ8cpXsZ9PQEC6v: 
+[2026-11-19 13:56:06] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/vvhLgTZNvKtL2wJw49Q_rMtU7uXY8rA9OLuHfwJP4QtYoFLvfGCdgMk-pnKHHBsJJrj65OJTbpb_94nE5zQJRLPxuzYT8JIGeaWsdhhlNk-q: 
+[2026-11-19 13:59:37] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:37] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:37] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:37] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:37] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:38] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:39] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:39] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:39] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:39] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:40] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:42] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:48] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 13:59:53] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /createTask: {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: domain is required","errorId":1}
+[2026-11-19 14:01:49] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:49] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:49] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:50] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:50] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:50] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:50] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:51] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:51] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:51] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:51] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:52] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:52] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 14
+[2026-11-19 14:01:53] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:53] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:53] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:54] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:54] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:01:58] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:02:17] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: capsolver getTaskResult error: ERROR_CAPTCHA_SOLVE_FAILED - Failed to solve the captcha: 1014
+[2026-11-19 14:04:13] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:14] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:14] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:14] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:14] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:15] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:16] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:16] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:17] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:17] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:17] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:18] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:19] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:19] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:19] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:20] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:24] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:24] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:04:32] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: BotDeflector failed after 3 attempts
+[2026-11-19 14:07:45] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:45] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:46] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:46] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:46] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:46] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:47] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:47] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:47] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:48] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:48] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:48] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:49] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:49] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:51] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:51] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:52] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:53] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:07:55] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:08:09] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/puntoticket/csi055/verify: 
+[2026-11-19 14:28:57] Task#8 proxy=geo.iproyal.com:12321 type=poll | pollQueue: poll: Post "https://queue.teleticket.com.pe/spa-api/queue/puntoticket/csi055/fc550ad2-c4a3-4ef7-9c61-bb921ae314e0/status": context canceled
+[2026-11-19 14:28:57] Task#1 proxy=geo.iproyal.com:12321 type=poll | pollQueue: poll: Post "https://queue.teleticket.com.pe/spa-api/queue/puntoticket/csi055/46a16014-42d7-4f9a-b52b-080299daa1aa/status": context canceled
+[2026-11-19 15:23:44] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:44] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:44] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:44] Task#27 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#28 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:45] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#30 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: getRecaptcha: Post "https://eticketpa.queue-it.net/challengeapi/recaptcha/challenge/": EOF
+[2026-11-19 15:23:46] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#23 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:46] Task#22 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:47] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:47] Task#24 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:47] Task#21 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:47] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:48] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:48] Task#25 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:48] Task#26 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:49] Task#29 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/: 
+[2026-11-19 15:23:51] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: getRecaptcha: Post "https://eticketpa.queue-it.net/challengeapi/recaptcha/challenge/": context canceled
+[2026-11-19 15:24:04] Task#20 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:04] Task#30 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:04] Task#10 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:04] Task#27 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:04] Task#7 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:04] Task#3 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:04] Task#19 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#28 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#15 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#8 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#12 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#29 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#6 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#4 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:05] Task#23 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#2 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#9 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#17 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#14 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#18 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#21 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#22 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:06] Task#5 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:07] Task#24 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:07] Task#11 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:07] Task#25 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:07] Task#16 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:07] Task#26 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-19 15:24:08] Task#13 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: not found (404)
+[2026-11-20 11:46:17] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/bBzNaCqmPJvFJuajwVcubI6C7fjNPdZvqeISQ8nlQmjf1I0tDR4sksQ4wOzZWLOQ-wQNS9QL1V1IZuileMuJMJ1k8MQakqOGoyr-_6jYkFG2: 
+[2026-11-20 11:47:23] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/k78uloJSuejgyahmk1CxCbjV0I2cMOxZwSUcEs1LwKQF_ZiCyjBHmyxnUSklKiJ-TN8uIhNHSlbTxRNzlanCrJdGTLZviwGg6qBYJ_On4C1-: 
+[2026-11-20 11:49:13] Task#1 proxy=geo.iproyal.com:12321 type=challenge | handleChallenges: bad request (400) /challengeapi/recaptcha/challenge/aVh3SLgp1bi9KG5fnyV5l54Rj7PeGLjm7-5etjw62wGf-zi1NQmvAxnRQpCAiSeqR7rdlaf9g4wCh_upNJZ51oghN2zaktvVFuRv8fNCLeAl: 
+[2026-11-20 12:08:41] Task#1 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:08:42] Task#2 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:09:02] Task#1 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:09:03] Task#2 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:17:43] Task#1 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:17:43] Task#2 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:18:27] Task#1 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:18:28] Task#2 proxy=geo.iproyal.com:12321 type=cookie | createSession: collecting user id (status=200 domain=puntoticket.com cookies=[])
+[2026-11-20 12:19:41] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:19:41] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:21:34] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:21:35] Task#1 proxy=geo.iproyal.com:12321 type=softblock | enterQueue: softblock
+[2026-11-20 12:38:54] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-20 12:40:05] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:40:30] Task#1 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-20 12:41:15] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:42:52] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:43:17] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-20 12:44:41] Task#2 proxy=geo.iproyal.com:12321 type=softblock | enterQueue: softblock
+[2026-11-20 12:44:43] Task#1 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-20 12:45:14] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-20 12:57:12] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:57:22] Task#1 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-20 12:58:11] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:58:11] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:58:15] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:58:17] Task#1 proxy=geo.iproyal.com:12321 type=softblock | enterQueue: softblock
+[2026-11-20 12:58:23] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-20 12:58:23] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 13:26:49] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 13:27:56] Task#1 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:03:44] Task#1 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:04:05] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:05:41] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:06:49] Task#1 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:10:48] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:10:52] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:10:54] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:10:54] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:10:57] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:10:58] Task#2 proxy=geo.iproyal.com:12321 type=softblock | enterQueue: softblock
+[2026-11-24 14:11:16] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:11:17] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:11:19] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:11:21] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:12:35] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:12:37] Task#3 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:12:59] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:15:56] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:15:56] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:15:59] Task#3 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:16:03] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:16:03] Task#1 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:16:06] Task#3 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:16:28] Task#5 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:16:49] Task#4 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:17:15] Task#6 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:25:46] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:26:23] Task#3 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:33:43] Task#1 proxy=geo.iproyal.com:12321 type=softblock | enterQueue: softblock
+[2026-11-24 14:34:17] Task#3 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:34:49] Task#2 proxy=geo.iproyal.com:12321 type=softblock | pollQueue: softblock
+[2026-11-24 14:38:01] Task#2 proxy=geo.iproyal.com:12321 type=softblock | createSession: softblock
+[2026-11-24 14:38:03] Task#1 proxy=geo.iproyal.com:12321 type=softblock | enterQueue: softblock
+[2026-11-26 14:35:21] Task#1 proxy=geo.iproyal.com:12321 type=browser | launch: fork/exec C:\Users\Tomy\AppData\Local\Temp\leakless-amd64-adb80298fa6a3af7ced8b1c9b5f18007\leakless.exe: Operation did not complete successfully because the file contains a virus or potentially unwanted software.
+[2026-11-26 14:36:23] Task#3 proxy=geo.iproyal.com:12321 type=browser | launch: fork/exec C:\Users\Tomy\AppData\Local\Temp\leakless-amd64-adb80298fa6a3af7ced8b1c9b5f18007\leakless.exe: Operation did not complete successfully because the file contains a virus or potentially unwanted software.

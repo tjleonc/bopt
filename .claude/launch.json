@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "puntoticket",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-Command", "Set-Location 'C:\\Users\\Tomy\\Desktop\\GENERADOR_PUNTOTICKET_CL_1\\GENERADOR PUNTOTICKET CL 2'; .\\generator.exe"],
+      "port": 3847
+    }
+  ]
+}

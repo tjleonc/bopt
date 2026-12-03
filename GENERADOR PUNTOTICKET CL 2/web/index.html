@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PuntoTicket Generator</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e13;
+  --bg2:#111820;
+  --bg3:#1a2130;
+  --bg4:#222d3d;
+  --border:#2a3545;
+  --border-light:#3a4a5e;
+  --text:#e8edf4;
+  --text2:#8b97a8;
+  --text3:#5a6577;
+  --accent:#22c55e;
+  --accent-dim:rgba(34,197,94,.12);
+  --accent-bg:rgba(34,197,94,.08);
+  --red:#ef4444;
+  --red-dim:rgba(239,68,68,.12);
+  --orange:#f59e0b;
+  --orange-dim:rgba(245,158,11,.12);
+  --blue:#3b82f6;
+  --blue-dim:rgba(59,130,246,.12);
+  --purple:#a855f7;
+  --purple-dim:rgba(168,85,247,.12);
+  --radius:10px;
+  --radius-sm:6px;
+  --sidebar-w:56px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;
+  --mono:'SF Mono','Cascadia Code',Consolas,monospace;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex;font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* ── Sidebar ── */
+.sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:4px;z-index:10}
+.sidebar .logo{width:28px;height:28px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.sidebar .logo svg{width:24px;height:24px}
+.nav-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;transition:all .15s;position:relative}
+.nav-btn:hover{background:var(--bg3)}
+.nav-btn.active{background:var(--accent-dim)}
+.nav-btn.active svg{stroke:var(--accent)}
+.nav-btn svg{width:20px;height:20px;stroke:var(--text3);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.nav-btn:hover svg{stroke:var(--text2)}
+.sidebar-spacer{flex:1}
+
+/* ── Views ── */
+.view{display:none;flex:1;flex-direction:column;overflow:hidden}
+.view.active{display:flex}
+
+/* ── Page Header ── */
+.page-header{padding:24px 28px 0;flex-shrink:0}
+.page-header h1{font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:4px}
+.page-header p{font-size:13px;color:var(--text2)}
+
+/* ── Stat Bar ── */
+.stat-bar{display:flex;gap:12px;padding:16px 28px;flex-shrink:0}
+.stat-card{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.stat-card .label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}
+.stat-card .val{font-size:22px;font-weight:700;font-family:var(--mono)}
+.stat-card.pending .val{color:var(--blue)}
+.stat-card.resolving .val{color:var(--orange)}
+.stat-card.passed .val{color:var(--accent)}
+.stat-card.failed .val{color:var(--red)}
+
+/* ── Control Bar ── */
+.control-bar{padding:0 28px 16px;display:flex;gap:12px;align-items:flex-end;flex-shrink:0}
+.ctrl-group{display:flex;flex-direction:column;gap:5px}
+.ctrl-group label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.ctrl-group.url-group{flex:1}
+.ctrl-input{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;font-family:var(--mono);outline:none;transition:border-color .15s;width:100%}
+.ctrl-input:focus{border-color:var(--accent)}
+.ctrl-input::placeholder{color:var(--text3)}
+.ctrl-select{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%235a6577' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;min-width:160px}
+.ctrl-select:focus{border-color:var(--accent)}
+.task-input{width:80px}
+
+.btn{padding:9px 20px;border-radius:var(--radius-sm);border:none;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .12s;font-family:var(--font);white-space:nowrap}
+.btn-run{background:var(--accent);color:#0a0e13;height:38px}
+.btn-run:hover{filter:brightness(1.1)}
+.btn-run:disabled{opacity:.35;cursor:not-allowed;filter:none}
+.btn-stop{background:var(--red-dim);color:var(--red);border:1px solid transparent;height:38px}
+.btn-stop:hover{border-color:var(--red)}
+.btn-stop:disabled{opacity:.3;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border);height:38px}
+.btn-ghost:hover{color:var(--text);border-color:var(--border-light)}
+
+/* ── Table ── */
+.table-section{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 28px 16px}
+.table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-shrink:0}
+.table-title{font-size:14px;font-weight:600;color:var(--text2)}
+.table-actions{display:flex;gap:8px;align-items:center}
+.btn-sm{padding:5px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text3);font-size:11px;cursor:pointer;font-family:var(--font);transition:all .12s}
+.btn-sm:hover{color:var(--text2);border-color:var(--border-light)}
+
+.table-wrap{flex:1;overflow-y:auto;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg2)}
+.table-wrap::-webkit-scrollbar{width:5px}
+.table-wrap::-webkit-scrollbar-track{background:transparent}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+table{width:100%;border-collapse:collapse}
+thead{position:sticky;top:0;z-index:2}
+thead th{background:var(--bg3);padding:10px 14px;text-align:left;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--border)}
+tbody tr{transition:background .1s;border-bottom:1px solid rgba(42,53,69,.5)}
+tbody tr:hover{background:rgba(26,33,48,.6)}
+tbody td{padding:9px 14px;font-size:13px;white-space:nowrap}
+.col-id{color:var(--text3);font-family:var(--mono);font-size:12px;width:50px}
+.col-url{font-family:var(--mono);font-size:11px;color:var(--blue);max-width:250px;overflow:hidden;text-overflow:ellipsis}
+.col-url a{color:var(--blue);text-decoration:none}
+.col-url a:hover{text-decoration:underline}
+.col-pos{font-family:var(--mono);font-weight:600;color:var(--accent);width:90px;text-align:center}
+.col-proxy{font-size:12px;color:var(--text2);width:120px}
+.col-status{width:150px}
+
+.badge{display:inline-block;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.badge-queue{background:var(--blue-dim);color:var(--blue)}
+.badge-passed{background:var(--accent-dim);color:var(--accent)}
+.badge-softblock{background:var(--orange-dim);color:var(--orange)}
+.badge-error{background:var(--red-dim);color:var(--red)}
+.badge-working{background:var(--purple-dim);color:var(--purple)}
+
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;color:var(--text3);gap:8px}
+.empty-state svg{width:36px;height:36px;stroke:var(--text3);stroke-width:1.5;fill:none;opacity:.4;margin-bottom:4px}
+
+/* ── Footer ── */
+.footer{flex-shrink:0;padding:10px 28px;display:flex;align-items:center;gap:16px;font-size:12px;color:var(--text3);border-top:1px solid var(--border)}
+.footer .accent{color:var(--accent);font-weight:600}
+
+/* ── Proxy Sets View ── */
+.proxy-header{display:flex;align-items:center;justify-content:space-between;padding:0 28px;margin-top:20px;flex-shrink:0}
+.btn-add{background:var(--accent);color:#0a0e13;padding:8px 18px;border-radius:var(--radius-sm);border:none;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:var(--font)}
+.btn-add:hover{filter:brightness(1.1)}
+.proxy-grid{flex:1;overflow-y:auto;padding:16px 28px;display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start}
+.proxy-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;width:calc(50% - 7px);display:flex;flex-direction:column;gap:10px;transition:border-color .15s;position:relative}
+.proxy-card:hover{border-color:var(--border-light)}
+.proxy-card.in-use{border-color:var(--accent)}
+.proxy-card .card-top{display:flex;align-items:center;justify-content:space-between}
+.proxy-card .card-name{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.proxy-card .card-badge{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:4px}
+.card-badge.active{background:var(--accent-dim);color:var(--accent)}
+.proxy-card .card-count{font-size:13px;color:var(--text2)}
+.proxy-card .card-actions{display:flex;gap:6px}
+.card-btn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;cursor:pointer;transition:all .12s}
+.card-btn:hover{background:var(--bg3);border-color:var(--border-light)}
+.card-btn svg{width:14px;height:14px;stroke:var(--text2);stroke-width:2;fill:none}
+.card-btn.delete:hover{border-color:var(--red);background:var(--red-dim)}
+.card-btn.delete:hover svg{stroke:var(--red)}
+.proxy-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);padding:48px;width:100%;text-align:center}
+.proxy-empty svg{width:40px;height:40px;stroke:var(--text3);fill:none;stroke-width:1.5;opacity:.4}
+
+/* ── Captcha View ── */
+.captcha-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 28px;flex-shrink:0}
+.solver-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:all .15s;position:relative}
+.solver-card:hover{border-color:var(--border-light)}
+.solver-card.active{border-color:var(--accent)}
+.solver-card .solver-top{display:flex;align-items:center;justify-content:space-between}
+.solver-card .solver-name{font-size:15px;font-weight:600}
+.solver-card .solver-badge{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:4px}
+.solver-badge.active{background:var(--accent-dim);color:var(--accent)}
+.solver-badge.configured{background:var(--blue-dim);color:var(--blue)}
+.solver-badge.na{background:var(--bg3);color:var(--text3)}
+.solver-card .solver-desc{font-size:12px;color:var(--text2)}
+.solver-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.solver-card.active .solver-radio{border-color:var(--accent)}
+.solver-card.active .solver-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+.captcha-config{padding:0 28px 20px;flex-shrink:0}
+.captcha-config h3{font-size:14px;font-weight:600;margin-bottom:12px}
+.key-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.key-row input{flex:1}
+.key-row .btn{height:36px}
+.key-status{font-size:11px;color:var(--text3);margin-bottom:8px}
+
+/* ── Advanced Config (captcha view) ── */
+.adv-section{padding:0 28px;flex:1;overflow-y:auto}
+.adv-section h3{font-size:14px;font-weight:600;margin-bottom:12px;padding-top:16px;border-top:1px solid var(--border)}
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adv-group{display:flex;flex-direction:column;gap:4px}
+.adv-group label{font-size:11px;color:var(--text3);font-weight:500}
+.adv-group input[type="text"]{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;color:var(--text);font-size:12px;font-family:var(--mono);outline:none}
+.adv-group input[type="text"]:focus{border-color:var(--accent)}
+.adv-group input[type="text"]::placeholder{color:var(--text3)}
+.chk-row{display:flex;gap:16px;align-items:center;margin:10px 0}
+.chk-row label{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:5px;cursor:pointer}
+.adv-save{margin-top:12px;margin-bottom:16px}
+
+/* ── Modal ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;width:460px;max-width:90vw;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal h2{font-size:17px;font-weight:700;margin-bottom:16px}
+.modal-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.modal-field label{font-size:12px;color:var(--text2);font-weight:500}
+.modal-field input{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;outline:none}
+.modal-field input:focus{border-color:var(--accent)}
+.modal-field input::placeholder{color:var(--text3)}
+.modal-field textarea{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:12px;font-family:var(--mono);outline:none;resize:vertical;min-height:120px}
+.modal-field textarea:focus{border-color:var(--accent)}
+.modal-field textarea::placeholder{color:var(--text3)}
+.modal-field .hint{font-size:11px;color:var(--text3)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.modal-actions .btn{min-width:100px;justify-content:center}
+
+/* ── Connection ── */
+.conn{position:fixed;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);background:var(--bg2);padding:4px 10px;border-radius:12px;border:1px solid var(--border);z-index:50}
+.conn .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.conn .dot.off{background:var(--red)}
+
+/* ── Action Buttons ── */
+.col-actions{width:120px;text-align:center}
+.action-btns{display:flex;gap:4px;justify-content:center}
+.act-btn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;transition:all .12s}
+.act-btn:hover{background:var(--bg3);border-color:var(--border-light)}
+.act-btn svg{width:14px;height:14px;stroke:var(--text2);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.act-btn:hover svg{stroke:var(--text)}
+.act-btn.copied{border-color:var(--accent);background:var(--accent-dim)}
+.act-btn.copied svg{stroke:var(--accent)}
+.act-btn.act-share{border-color:var(--accent);background:var(--accent-dim)}
+.act-btn.act-share svg{stroke:var(--accent)}
+.act-btn.act-share:hover{background:var(--accent);border-color:var(--accent)}
+.act-btn.act-share:hover svg{stroke:#0a0e13}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#0a0e13;padding:7px 18px;border-radius:20px;font-size:12px;font-weight:600;opacity:0;transition:all .2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeIn .2s ease}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+
+/* ── Drops View ── */
+.drops-content{flex:1;overflow-y:auto;padding:16px 28px}
+.drop-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.drop-section h3{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.drop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.drop-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:4px}
+.drop-item .di-top{display:flex;justify-content:space-between;align-items:center}
+.drop-item .di-label{font-size:13px;font-weight:600}
+.drop-item .di-store{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;text-transform:uppercase}
+.drop-item .di-store.bold{background:var(--blue-dim);color:var(--blue)}
+.drop-item .di-store.moredrops{background:var(--purple-dim);color:var(--purple)}
+.drop-item .di-detail{font-size:11px;color:var(--text3)}
+.drop-item .di-actions{display:flex;gap:4px;margin-top:6px}
+.drop-item .di-actions button{padding:4px 10px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--text3);font-size:10px;cursor:pointer;font-family:var(--font)}
+.drop-item .di-actions button:hover{color:var(--text);border-color:var(--border-light)}
+.drop-item .di-actions button.del:hover{color:var(--red);border-color:var(--red)}
+
+.drop-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop-form .full{grid-column:1/-1}
+.drop-form label{font-size:11px;color:var(--text3);font-weight:500;display:flex;flex-direction:column;gap:4px}
+.drop-form input,.drop-form select{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;color:var(--text);font-size:12px;font-family:var(--mono);outline:none}
+.drop-form input:focus,.drop-form select:focus{border-color:var(--accent)}
+.drop-form input::placeholder{color:var(--text3)}
+
+.drop-run-bar{display:flex;gap:12px;align-items:flex-end;padding:0 28px 16px;flex-shrink:0}
+.drop-stat-bar{display:flex;gap:12px;padding:16px 28px;flex-shrink:0}
+.drop-stat-bar .stat-card.purchased .val{color:var(--accent)}
+.drop-results{flex:1;min-height:0;padding:0 28px 16px;display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="nav-btn active" data-view="dashboard" title="Dashboard">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+  </div>
+  <div class="nav-btn" data-view="proxies" title="Proxy Sets">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+  </div>
+  <div class="nav-btn" data-view="captcha" title="Captcha Solvers">
+    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+  </div>
+  <div class="nav-btn" data-view="drops" title="Drops (Bold/Moredrops)">
+    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+  </div>
+
+  <div class="sidebar-spacer"></div>
+</aside>
+
+<!-- ═══ DASHBOARD VIEW ═══ -->
+<div class="view active" id="view-dashboard">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Generador de sesiones Queue-IT</p>
+  </div>
+
+  <div class="stat-bar">
+    <div class="stat-card pending"><div class="label">Pendientes</div><div class="val" id="sPending">0</div></div>
+    <div class="stat-card resolving"><div class="label">Resolviendo</div><div class="val" id="sResolving">0</div></div>
+    <div class="stat-card passed"><div class="label">Pasados</div><div class="val" id="sPassed">0</div></div>
+    <div class="stat-card failed"><div class="label">Fallidos</div><div class="val" id="sFailed">0</div></div>
+  </div>
+
+  <div class="control-bar">
+    <div class="ctrl-group" style="min-width:160px">
+      <label>Proxy Set</label>
+      <select class="ctrl-select" id="proxySetSelect"><option value="">Sin proxies</option></select>
+    </div>
+    <div class="ctrl-group url-group">
+      <label>URL de la fila</label>
+      <input type="text" class="ctrl-input" id="queueUrl" placeholder="https://queue.puntoticket.com/?c=...">
+    </div>
+    <div class="ctrl-group">
+      <label>Tasks</label>
+      <input type="number" class="ctrl-input task-input" id="taskCount" min="1" value="10">
+    </div>
+    <button class="btn btn-run" id="startBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0a0e13" stroke="none"><polygon points="5,3 19,12 5,21"/></svg> Iniciar</button>
+    <button class="btn btn-stop" id="stopBtn" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> Detener</button>
+  </div>
+
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">Sesiones generadas</div>
+      <div class="table-actions">
+        <button class="btn-sm" id="clearBtn">Limpiar</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>URL</th>
+            <th>Posicion</th>
+            <th>Proxy Set</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <div style="font-size:14px">Sin sesiones</div>
+        <div style="font-size:12px;opacity:.6">Configura la URL e inicia la generacion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Activas: <span class="accent" id="activeCount">0</span></span>
+    <span>En cola: <span id="enteredCount">0</span></span>
+    <span>Total: <span id="totalCount">0/0</span></span>
+    <div style="flex:1"></div>
+    <span id="elapsedTime">--</span>
+  </div>
+</div>
+
+<!-- ═══ PROXY SETS VIEW ═══ -->
+<div class="view" id="view-proxies">
+  <div class="page-header">
+    <h1>Proxy Sets</h1>
+    <p>Administra tus grupos de proxies</p>
+  </div>
+
+  <div class="proxy-header">
+    <span style="font-size:13px;color:var(--text2)" id="proxySetTotal">0 proxies en total</span>
+    <button class="btn-add" id="addProxySetBtn"><svg width="14" height="14" viewBox="0 0 24 24" stroke="#0a0e13" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nuevo set</button>
+  </div>
+
+  <div class="proxy-grid" id="proxyGrid">
+    <div class="proxy-empty" id="proxyEmpty">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div style="font-size:14px">Sin proxy sets</div>
+      <div style="font-size:12px;opacity:.6">Crea un set de proxies para comenzar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CAPTCHA SOLVERS VIEW ═══ -->
+<div class="view" id="view-captcha">
+  <div class="page-header">
+    <h1>Captcha Solvers</h1>
+    <p>Configura tu proveedor de captcha y ajustes avanzados</p>
+  </div>
+
+  <div class="captcha-grid">
+    <div class="solver-card active" data-solver="capsolver">
+      <div class="solver-top">
+        <span class="solver-name">CapSolver</span>
+        <div class="solver-radio"></div>
+      </div>
+      <span class="solver-badge active" id="badgeCapSolver">Activo</span>
+      <span class="solver-desc">Resolucion rapida de reCaptcha v2/v3</span>
+    </div>
+    <div class="solver-card" data-solver="capmonster">
+      <div class="solver-top">
+        <span class="solver-name">CapMonster</span>
+        <div class="solver-radio"></div>
+      </div>
+      <span class="solver-badge na" id="badgeCapMonster">No configurado</span>
+      <span class="solver-desc">Alternativa con buen rendimiento</span>
+    </div>
+    <div class="solver-card disabled" data-solver="2captcha" style="opacity:.5;cursor:default">
+      <div class="solver-top">
+        <span class="solver-name">2Captcha</span>
+        <div class="solver-radio"></div>
+      </div>
+      <span class="solver-badge na">No disponible</span>
+      <span class="solver-desc">Proximamente</span>
+    </div>
+    <div class="solver-card disabled" data-solver="anticaptcha" style="opacity:.5;cursor:default">
+      <div class="solver-top">
+        <span class="solver-name">Anti-Captcha</span>
+        <div class="solver-radio"></div>
+      </div>
+      <span class="solver-badge na">No disponible</span>
+      <span class="solver-desc">Proximamente</span>
+    </div>
+  </div>
+
+  <div class="captcha-config">
+    <h3>API Key</h3>
+    <div class="key-row">
+      <input type="password" class="ctrl-input" id="captchaApiKey" placeholder="Ingresa tu API Key">
+      <button class="btn btn-run" id="saveCaptchaBtn" style="padding:9px 16px">Guardar</button>
+    </div>
+    <div class="key-status" id="captchaStatus"></div>
+  </div>
+
+  <div class="adv-section">
+    <h3>Configuracion avanzada</h3>
+    <div class="adv-grid">
+      <div class="adv-group">
+        <label>Webhook URL (Discord)</label>
+        <input type="text" id="cfgWebhook" placeholder="https://discord.com/api/webhooks/...">
+      </div>
+      <div class="adv-group">
+        <label>Queue Key</label>
+        <input type="text" id="cfgQueueKey" placeholder="Clave del evento">
+      </div>
+      <div class="adv-group">
+        <label>Layout Name</label>
+        <input type="text" id="cfgLayoutName" placeholder="Nombre del evento">
+      </div>
+    </div>
+    <div class="chk-row">
+      <label><input type="checkbox" id="chkRecaptcha" value="recaptcha"> reCaptcha</label>
+      <label><input type="checkbox" id="chkPow" value="proofofwork"> Proof of Work</label>
+    </div>
+    <button class="btn btn-ghost adv-save" id="saveAdvancedBtn" style="width:100%;justify-content:center">Guardar configuracion</button>
+    <div id="advancedStatus" style="font-size:11px;color:var(--text3);margin-bottom:16px;text-align:center"></div>
+  </div>
+</div>
+
+<!-- ═══ DROPS VIEW ═══ -->
+<div class="view" id="view-drops">
+  <div class="page-header">
+    <h1>Drops</h1>
+    <p>Automatizacion de compra para Bold.cl y Moredrops.cl</p>
+  </div>
+
+  <div class="drop-stat-bar">
+    <div class="stat-card pending"><div class="label">En fila</div><div class="val" id="dActive">0</div></div>
+    <div class="stat-card resolving"><div class="label">Pasados</div><div class="val" id="dPassed">0</div></div>
+    <div class="stat-card purchased"><div class="label">Comprados</div><div class="val" id="dPurchased">0</div></div>
+    <div class="stat-card failed"><div class="label">Fallidos</div><div class="val" id="dFailed">0</div></div>
+  </div>
+
+  <div class="drops-content">
+    <!-- Accounts Section -->
+    <div class="drop-section">
+      <h3>Cuentas <button class="btn-sm" id="addAccountBtn">+ Agregar cuenta</button></h3>
+      <div class="drop-grid" id="accountGrid">
+        <div style="font-size:12px;color:var(--text3)">Sin cuentas configuradas</div>
+      </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="drop-section">
+      <h3>Tarjetas <button class="btn-sm" id="addCardBtn">+ Agregar tarjeta</button></h3>
+      <div class="drop-grid" id="cardGrid">
+        <div style="font-size:12px;color:var(--text3)">Sin tarjetas configuradas</div>
+      </div>
+    </div>
+
+    <!-- Drop Config -->
+    <div class="drop-section">
+      <h3>Configuracion del Drop</h3>
+      <div class="drop-form">
+        <label>Tienda
+          <select id="dropStore">
+            <option value="bold">Bold.cl (Shopify)</option>
+            <option value="moredrops">Moredrops.cl (SAP/Hybris)</option>
+          </select>
+        </label>
+        <label>Tasks
+          <input type="number" id="dropTaskCount" min="1" value="1" placeholder="1">
+        </label>
+        <label class="full">URL del producto
+          <input type="text" id="dropProductUrl" placeholder="https://bold.cl/products/...">
+        </label>
+        <label class="full">URL de Queue-IT (opcional)
+          <input type="text" id="dropQueueUrl" placeholder="https://queue.bold.cl/?c=...&e=...">
+        </label>
+        <label>Tallas US (separadas por coma)
+          <input type="text" id="dropSizes" placeholder="8, 8.5, 9, 9.5, 10">
+        </label>
+        <label>Cuenta
+          <select id="dropAccount"><option value="">Seleccionar cuenta</option></select>
+        </label>
+        <label>Tarjeta
+          <select id="dropCard"><option value="">Sin tarjeta (manual)</option></select>
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px">
+          <input type="checkbox" id="dropAutoLogin" checked> Login automatico
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn btn-run" id="dropStartBtn" style="flex:1;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0a0e13" stroke="none"><polygon points="5,3 19,12 5,21"/></svg> Iniciar Drop</button>
+        <button class="btn btn-stop" id="dropStopBtn" disabled style="justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> Detener</button>
+        <button class="btn-sm" id="dropClearBtn">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Verification Code Banner -->
+    <div id="dropCodeBanner" style="display:none;margin:0 28px 12px;padding:14px 18px;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #e2b714;border-radius:10px;animation:fadeIn .3s ease">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2b714" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <span style="color:#e2b714;font-weight:600;font-size:13px" id="dropCodeTitle">Código de verificación requerido</span>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:10px" id="dropCodeDesc">Revisa tu email y ingresa el código de 6 dígitos</div>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="dropCodeInput" maxlength="6" placeholder="000000" style="width:120px;text-align:center;font-size:18px;letter-spacing:6px;font-weight:700;padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:monospace">
+        <button class="btn btn-run" id="dropCodeSubmitBtn" style="padding:8px 20px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Enviar</button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="drop-section">
+      <h3>Resultados</h3>
+      <div class="table-wrap" style="max-height:300px">
+        <table>
+          <thead><tr><th>#</th><th>Tienda</th><th>Estado</th><th>Hora</th><th>URL</th></tr></thead>
+          <tbody id="dropResultsBody"></tbody>
+        </table>
+        <div class="empty-state" id="dropEmptyState" style="padding:24px">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;stroke:var(--text3);stroke-width:1.5;fill:none;margin-bottom:8px"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <div style="font-size:13px">Sin resultados</div>
+          <div style="font-size:11px;opacity:.6">Configura e inicia un drop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD ACCOUNT MODAL ═══ -->
+<div class="modal-overlay" id="accountModal">
+  <div class="modal">
+    <h2>Agregar Cuenta</h2>
+    <div class="drop-form" style="display:grid">
+      <label>Tienda
+        <select id="accStore"><option value="bold">Bold.cl</option><option value="moredrops">Moredrops.cl</option></select>
+      </label>
+      <label>Email
+        <input type="email" id="accEmail" placeholder="email@ejemplo.com">
+      </label>
+      <label>Password
+        <input type="password" id="accPassword" placeholder="Contraseña">
+      </label>
+      <label>Nombre
+        <input type="text" id="accFirstName" placeholder="Nombre">
+      </label>
+      <label>Apellido
+        <input type="text" id="accLastName" placeholder="Apellido">
+      </label>
+      <label>RUT
+        <input type="text" id="accRut" placeholder="12345678-9">
+      </label>
+      <label>Telefono
+        <input type="text" id="accPhone" placeholder="+56912345678">
+      </label>
+      <label class="full">Direccion
+        <input type="text" id="accAddress" placeholder="Av. Providencia 1234, Depto 56">
+      </label>
+      <label>Ciudad
+        <input type="text" id="accCity" placeholder="Santiago">
+      </label>
+      <label>Region
+        <input type="text" id="accRegion" placeholder="Region Metropolitana">
+      </label>
+      <label>Codigo Postal
+        <input type="text" id="accZip" placeholder="7500000">
+      </label>
+    </div>
+    <div class="modal-actions" style="margin-top:14px">
+      <button class="btn btn-ghost" id="accCancel">Cancelar</button>
+      <button class="btn btn-run" id="accSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD CARD MODAL ═══ -->
+<div class="modal-overlay" id="cardModal">
+  <div class="modal">
+    <h2>Agregar Tarjeta</h2>
+    <div class="drop-form" style="display:grid">
+      <label class="full">Nombre de referencia
+        <input type="text" id="cardLabel" placeholder="Ej: Visa personal">
+      </label>
+      <label class="full">Numero de tarjeta
+        <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" maxlength="19">
+      </label>
+      <label>Vencimiento
+        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+      </label>
+      <label>CVV
+        <input type="password" id="cardCvv" placeholder="123" maxlength="4">
+      </label>
+      <label class="full">Nombre del titular
+        <input type="text" id="cardHolder" placeholder="Como aparece en la tarjeta">
+      </label>
+      <label>Tipo
+        <select id="cardType"><option value="visa">Visa</option><option value="mastercard">Mastercard</option><option value="amex">Amex</option></select>
+      </label>
+    </div>
+    <div class="modal-actions" style="margin-top:14px">
+      <button class="btn btn-ghost" id="cardCancel">Cancelar</button>
+      <button class="btn btn-run" id="cardSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADD PROXY SET MODAL ═══ -->
+<div class="modal-overlay" id="proxyModal">
+  <div class="modal">
+    <h2 id="modalTitle">Nuevo Proxy Set</h2>
+    <div class="modal-field">
+      <label>Nombre del set</label>
+      <input type="text" id="modalName" placeholder="Ej: Residential US">
+    </div>
+    <div class="modal-field">
+      <label>Proxies</label>
+      <textarea id="modalProxies" placeholder="ip:port:user:pass (uno por linea)"></textarea>
+      <span class="hint">Formato: ip:port o ip:port:usuario:password</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">Cancelar</button>
+      <button class="btn btn-run" id="modalSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Connection -->
+<div class="conn" id="connIndicator">
+  <span class="dot" id="connDot"></span>
+  <span id="connText">Conectando...</span>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// ── State ──
+let isRunning = false;
+let startTime = null;
+let timerInterval = null;
+let results = new Map();
+let eventSource = null;
+let currentProvider = 'capsolver';
+let activeProxySet = '';
+
+// ── Navigation ──
+$$('.nav-btn[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.nav-btn').forEach(b => b.classList.remove('active'));
+    $$('.view').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    $(`#view-${btn.dataset.view}`).classList.add('active');
+  });
+});
+
+// ── Init ──
+loadConfig();
+loadProxySets();
+connectSSE();
+
+// ── Load Config ──
+async function loadConfig() {
+  try {
+    const res = await fetch('/api/config');
+    const d = await res.json();
+    if (d.queueUrl) $('#queueUrl').value = d.queueUrl;
+    if (d.taskCount) $('#taskCount').value = d.taskCount;
+    if (d.eventId) document.title = `PuntoTicket - ${d.eventId}`;
+    currentProvider = d.captchaProvider || 'capsolver';
+    window._hasCapsolverKey = d.hasCapsolverKey || false;
+    window._hasCapmonsterKey = d.hasCapmonsterKey || false;
+    activeProxySet = d.activeProxySet || '';
+    updateSolverUI();
+    if (d.webhookUrl) $('#cfgWebhook').value = d.webhookUrl;
+    if (d.queueKey) $('#cfgQueueKey').value = d.queueKey;
+    if (d.layoutName) $('#cfgLayoutName').value = d.layoutName;
+    if (d.challenges) {
+      $('#chkRecaptcha').checked = d.challenges.includes('recaptcha');
+      $('#chkPow').checked = d.challenges.includes('proofofwork');
+    }
+  } catch(e) { console.error('Config load error:', e); }
+}
+
+// ── Proxy Sets ──
+async function loadProxySets() {
+  try {
+    const res = await fetch('/api/proxy-sets');
+    const d = await res.json();
+    activeProxySet = d.active || '';
+    renderProxySets(d.sets || []);
+    renderProxySelect(d.sets || []);
+    $('#proxySetTotal').textContent = `${d.total || 0} proxies en total`;
+  } catch(e) {}
+}
+
+function renderProxySets(sets) {
+  const grid = $('#proxyGrid');
+  if (sets.length === 0) {
+    grid.innerHTML = `<div class="proxy-empty" id="proxyEmpty">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div style="font-size:14px">Sin proxy sets</div>
+      <div style="font-size:12px;opacity:.6">Crea un set de proxies para comenzar</div>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = sets.map(s => `
+    <div class="proxy-card ${s.inUse ? 'in-use' : ''}" data-name="${esc(s.name)}">
+      <div class="card-top">
+        <div class="card-name">${esc(s.name)} ${s.inUse ? '<span class="card-badge active">En uso</span>' : ''}</div>
+        <div class="card-actions">
+          <button class="card-btn" onclick="editProxySet('${esc(s.name)}')" title="Editar"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          <button class="card-btn" onclick="activateProxySet('${esc(s.name)}')" title="Usar este set"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <button class="card-btn delete" onclick="deleteProxySet('${esc(s.name)}')" title="Eliminar"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+        </div>
+      </div>
+      <div class="card-count">${s.count} proxies</div>
+    </div>
+  `).join('');
+}
+
+function renderProxySelect(sets) {
+  const sel = $('#proxySetSelect');
+  sel.innerHTML = '<option value="">Sin proxies</option>' + sets.map(s =>
+    `<option value="${esc(s.name)}" ${s.name === activeProxySet ? 'selected' : ''}>${esc(s.name)} (${s.count})</option>`
+  ).join('');
+}
+
+$('#proxySetSelect').addEventListener('change', async (e) => {
+  const name = e.target.value;
+  try {
+    await fetch('/api/proxy-sets', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'activate', name })
+    });
+    activeProxySet = name;
+    loadProxySets();
+  } catch(e) {}
+});
+
+$('#addProxySetBtn').addEventListener('click', () => {
+  $('#modalTitle').textContent = 'Nuevo Proxy Set';
+  $('#modalName').value = '';
+  $('#modalName').disabled = false;
+  $('#modalProxies').value = '';
+  $('#proxyModal').classList.add('show');
+});
+
+$('#modalCancel').addEventListener('click', () => $('#proxyModal').classList.remove('show'));
+
+$('#proxyModal').addEventListener('click', (e) => {
+  if (e.target === $('#proxyModal')) $('#proxyModal').classList.remove('show');
+});
+
+$('#modalSave').addEventListener('click', async () => {
+  const name = $('#modalName').value.trim();
+  const proxies = $('#modalProxies').value;
+  if (!name) { $('#modalName').focus(); return; }
+  try {
+    await fetch('/api/proxy-sets', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'add', name, proxies })
+    });
+    $('#proxyModal').classList.remove('show');
+    loadProxySets();
+  } catch(e) {}
+});
+
+async function editProxySet(name) {
+  try {
+    const res = await fetch('/api/proxy-sets', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'get', name })
+    });
+    const d = await res.json();
+    $('#modalTitle').textContent = 'Editar: ' + name;
+    $('#modalName').value = name;
+    $('#modalName').disabled = true;
+    $('#modalProxies').value = d.proxies || '';
+    $('#proxyModal').classList.add('show');
+  } catch(e) {}
+}
+
+async function activateProxySet(name) {
+  try {
+    await fetch('/api/proxy-sets', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'activate', name })
+    });
+    activeProxySet = name;
+    loadProxySets();
+  } catch(e) {}
+}
+
+async function deleteProxySet(name) {
+  if (!confirm(`Eliminar el set "${name}"?`)) return;
+  try {
+    await fetch('/api/proxy-sets', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'delete', name })
+    });
+    loadProxySets();
+  } catch(e) {}
+}
+
+// ── Captcha Solvers ──
+$$('.solver-card:not(.disabled)').forEach(card => {
+  card.addEventListener('click', () => {
+    currentProvider = card.dataset.solver;
+    updateSolverUI();
+  });
+});
+
+function updateSolverUI() {
+  $$('.solver-card').forEach(c => c.classList.remove('active'));
+  const active = $(`.solver-card[data-solver="${currentProvider}"]`);
+  if (active) active.classList.add('active');
+
+  const csKey = window._hasCapsolverKey;
+  const cmKey = window._hasCapmonsterKey;
+  $('#badgeCapSolver').textContent = currentProvider === 'capsolver' ? 'Activo' : (csKey ? 'Configurado' : 'No configurado');
+  $('#badgeCapSolver').className = 'solver-badge ' + (currentProvider === 'capsolver' ? 'active' : (csKey ? 'configured' : 'na'));
+  $('#badgeCapMonster').textContent = currentProvider === 'capmonster' ? 'Activo' : (cmKey ? 'Configurado' : 'No configurado');
+  $('#badgeCapMonster').className = 'solver-badge ' + (currentProvider === 'capmonster' ? 'active' : (cmKey ? 'configured' : 'na'));
+
+  const keyField = $('#captchaApiKey');
+  keyField.value = '';
+  keyField.placeholder = `API Key de ${currentProvider === 'capsolver' ? 'CapSolver' : 'CapMonster'}`;
+  const hasKey = currentProvider === 'capsolver' ? csKey : cmKey;
+  $('#captchaStatus').textContent = hasKey ? 'Key configurada' : '';
+  $('#captchaStatus').style.color = hasKey ? 'var(--accent)' : 'var(--text3)';
+}
+
+$('#saveCaptchaBtn').addEventListener('click', async () => {
+  const key = $('#captchaApiKey').value.trim();
+  if (!key) return;
+  const body = { captcha_provider: currentProvider };
+  if (currentProvider === 'capsolver') body.capsolver_api_key = key;
+  else body.capMonster_api_key = key;
+  try {
+    const res = await fetch('/api/config', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    if (res.ok) {
+      if (currentProvider === 'capsolver') window._hasCapsolverKey = true;
+      else window._hasCapmonsterKey = true;
+      updateSolverUI();
+      $('#captchaApiKey').value = '';
+      $('#captchaStatus').textContent = 'Guardado!';
+      $('#captchaStatus').style.color = 'var(--accent)';
+    }
+  } catch(e) {
+    $('#captchaStatus').textContent = 'Error al guardar';
+    $('#captchaStatus').style.color = 'var(--red)';
+  }
+});
+
+// ── Advanced Config ──
+$('#saveAdvancedBtn').addEventListener('click', async () => {
+  const challenges = [];
+  if ($('#chkRecaptcha').checked) challenges.push('recaptcha');
+  if ($('#chkPow').checked) challenges.push('proofofwork');
+  const body = {};
+  const wh = $('#cfgWebhook').value.trim(); if (wh) body.webhook_url = wh;
+  const qk = $('#cfgQueueKey').value.trim(); if (qk) body.queueKey = qk;
+  const ln = $('#cfgLayoutName').value.trim(); if (ln) body.layout_name = ln;
+  if (challenges.length) body.challenges = challenges;
+  try {
+    const res = await fetch('/api/config', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    if (res.ok) {
+      $('#advancedStatus').textContent = 'Guardado!';
+      $('#advancedStatus').style.color = 'var(--accent)';
+      setTimeout(() => $('#advancedStatus').textContent = '', 2000);
+    }
+  } catch(e) {
+    $('#advancedStatus').textContent = 'Error';
+    $('#advancedStatus').style.color = 'var(--red)';
+  }
+});
+
+// ── SSE ──
+function connectSSE() {
+  if (eventSource) eventSource.close();
+  eventSource = new EventSource('/events');
+  eventSource.onopen = () => {
+    $('#connDot').classList.remove('off');
+    $('#connText').textContent = 'Conectado';
+    loadState();
+  };
+  eventSource.addEventListener('result', (e) => {
+    const d = JSON.parse(e.data);
+    addOrUpdateRow(d);
+    $('#emptyState').style.display = 'none';
+  });
+  eventSource.addEventListener('stats', (e) => {
+    const d = JSON.parse(e.data);
+    updateStats(d);
+  });
+  eventSource.addEventListener('status', (e) => {
+    const d = JSON.parse(e.data);
+    isRunning = d.running;
+    updateButtons();
+    if (!d.running && startTime) clearInterval(timerInterval);
+  });
+  eventSource.addEventListener('dropResult', (e) => {
+    const d = JSON.parse(e.data);
+    addDropRow(d);
+  });
+  eventSource.addEventListener('dropStats', (e) => {
+    const d = JSON.parse(e.data);
+    updateDropStats(d);
+  });
+  eventSource.addEventListener('dropStatus', (e) => {
+    const d = JSON.parse(e.data);
+    dropRunning = d.running;
+    updateDropButtons();
+    if (!d.running) hideDropCodeBanner();
+  });
+  eventSource.addEventListener('dropCodeRequest', (e) => {
+    const d = JSON.parse(e.data);
+    showDropCodeBanner(d.taskId, d.email);
+  });
+  eventSource.onerror = () => {
+    $('#connDot').classList.add('off');
+    $('#connText').textContent = 'Desconectado';
+    setTimeout(connectSSE, 3000);
+  };
+}
+
+async function loadState() {
+  try {
+    const res = await fetch('/api/state');
+    const d = await res.json();
+    if (d.running) { isRunning = true; updateButtons(); }
+    if (d.stats) updateStats(d.stats);
+    if (d.results) d.results.forEach(r => addOrUpdateRow(r));
+  } catch(e) {}
+}
+
+function updateStats(s) {
+  $('#sPending').textContent = s.entered || 0;
+  $('#sResolving').textContent = s.active || 0;
+  $('#sPassed').textContent = s.ok || 0;
+  $('#sFailed').textContent = (s.fail || 0) + (s.softblock || 0);
+  $('#activeCount').textContent = s.active || 0;
+  $('#enteredCount').textContent = s.entered || 0;
+  $('#totalCount').textContent = `${s.done || 0}/${s.total || 0}`;
+}
+
+function updateButtons() {
+  $('#startBtn').disabled = isRunning;
+  $('#stopBtn').disabled = !isRunning;
+}
+
+function sortRows() {
+  const tbody = $('#resultsBody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  if (rows.length < 2) return;
+
+  const statusOrder = { passed: 0, queue: 1, working: 2, softblock: 3, error: 4 };
+
+  rows.sort((a, b) => {
+    const sa = a.dataset.status || 'working';
+    const sb = b.dataset.status || 'working';
+    const oa = statusOrder[sa] ?? 3;
+    const ob = statusOrder[sb] ?? 3;
+    if (oa !== ob) return oa - ob;
+
+    const na = parseInt(a.querySelector('.col-pos')?.textContent) || Infinity;
+    const nb = parseInt(b.querySelector('.col-pos')?.textContent) || Infinity;
+    return na - nb;
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+function addOrUpdateRow(d) {
+  let row = document.querySelector(`tr[data-task="${d.id}"]`);
+  if (row) {
+    row.dataset.status = d.status;
+    row.querySelector('.col-status').innerHTML = makeBadge(d.status, d.statusText);
+    if (d.num) row.querySelector('.col-pos').textContent = d.num;
+    if (d.url) {
+      row.querySelector('.col-url').innerHTML = `<a href="${esc(d.url)}" target="_blank" title="${esc(d.url)}">${truncate(d.url, 40)}</a>`;
+    }
+    row.querySelector('.col-actions').innerHTML = makeActions(d.url, d.id, d.status);
+    sortRows();
+    return;
+  }
+  row = document.createElement('tr');
+  row.dataset.task = d.id;
+  row.dataset.status = d.status;
+  row.dataset.entryTime = Date.now();
+  row.className = 'fade-in';
+  row.innerHTML = `
+    <td class="col-id">${esc(String(d.id))}</td>
+    <td class="col-url">${d.url ? `<a href="${esc(d.url)}" target="_blank">${truncate(d.url, 40)}</a>` : esc(d.event || '--')}</td>
+    <td class="col-pos">${esc(d.num || '--')}</td>
+    <td class="col-proxy">${esc(activeProxySet || '--')}</td>
+    <td class="col-status">${makeBadge(d.status, d.statusText)}</td>
+    <td class="col-actions">${makeActions(d.url, d.id, d.status)}</td>
+  `;
+  $('#resultsBody').appendChild(row);
+  $('#emptyState').style.display = 'none';
+  results.set(d.id, d);
+  sortRows();
+}
+
+function makeActions(url, id, status) {
+  const isTeleticket = ($('#queueUrl').value || '').includes('teleticket');
+  const canShare = (status === 'passed' || status === 'queue') && !isTeleticket;
+  const shareBtn = canShare ? `
+    <button class="act-btn act-share" onclick="shareSession(${id})" title="Compartir sesión (ticketomi)">
+      <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>` : '';
+  const urlBtns = url ? `
+    <button class="act-btn" onclick="copyUrl('${esc(url)}')" title="Copiar link">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+    </button>
+    <button class="act-btn" onclick="window.open('${esc(url)}','_blank')" title="Abrir URL">
+      <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </button>
+    <button class="act-btn" onclick="sendWebhook(${id})" title="Enviar webhook">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </button>` : '';
+  return `<div class="action-btns">${urlBtns}${shareBtn}
+  </div>`;
+}
+
+async function copyUrl(url) {
+  if (!url) { toast('Sin URL para copiar'); return; }
+  let copied = await copyToClipboard(url);
+  if (!copied) copied = fallbackCopy(url);
+  toast(copied ? 'Link copiado!' : 'No se pudo copiar');
+}
+
+function sendWebhook(id) {
+  const data = results.get(id);
+  if (!data || !data.url) { toast('Sin URL para enviar'); return; }
+  toast('Enviando webhook...');
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+  }
+  return Promise.resolve(false);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;left:-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function shareSession(id) {
+  toast('Creando link de share...');
+  fetch('/api/share', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ taskId: id })
+  })
+  .then(r => r.json())
+  .then(async d => {
+    if (d.success) {
+      let copied = await copyToClipboard(d.shareUrl);
+      if (!copied) copied = fallbackCopy(d.shareUrl);
+      toast(copied ? 'Link ticketomi copiado!' : 'Link: ' + d.shareUrl);
+    } else {
+      toast(d.error || 'Error al compartir');
+    }
+  })
+  .catch(() => toast('Error de conexión'));
+}
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function makeBadge(status, text) {
+  const c = { queue:'badge-queue', passed:'badge-passed', softblock:'badge-softblock', error:'badge-error', working:'badge-working' };
+  return `<span class="badge ${c[status] || 'badge-working'}">${esc(text || status)}</span>`;
+}
+
+function esc(s) { if (!s) return ''; const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function truncate(s, n) { return s && s.length > n ? s.substring(0, n) + '...' : (s || ''); }
+
+// ── Timer ──
+function startTimer() {
+  startTime = Date.now();
+  timerInterval = setInterval(() => {
+    const e = Date.now() - startTime;
+    const h = Math.floor(e / 3600000), m = Math.floor((e % 3600000) / 60000), s = Math.floor((e % 60000) / 1000);
+    $('#elapsedTime').textContent = `${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  }, 1000);
+}
+
+setInterval(() => {
+  document.querySelectorAll('tr[data-status="queue"]').forEach(row => {
+    const entry = parseInt(row.dataset.entryTime);
+    const mins = Math.floor((Date.now() - entry) / 60000);
+    const badge = row.querySelector('.badge-queue');
+    if (badge) badge.textContent = `EN TURNO · ${mins} MIN`;
+  });
+}, 5000);
+
+// ── Buttons ──
+$('#startBtn').addEventListener('click', async () => {
+  const url = $('#queueUrl').value.trim();
+  if (!url) { $('#queueUrl').focus(); return; }
+  const count = parseInt($('#taskCount').value) || 10;
+  try {
+    const res = await fetch('/api/start', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ url, taskCount: count })
+    });
+    const d = await res.json();
+    if (d.error) { alert(d.error); return; }
+    isRunning = true;
+    updateButtons();
+    startTimer();
+  } catch(e) { alert('Error de conexion'); }
+});
+
+$('#stopBtn').addEventListener('click', async () => {
+  try { await fetch('/api/stop', { method:'POST' }); isRunning = false; updateButtons(); clearInterval(timerInterval); } catch(e) {}
+});
+
+$('#clearBtn').addEventListener('click', async () => {
+  try {
+    await fetch('/api/clear', { method:'POST' });
+    $('#resultsBody').innerHTML = '';
+    results.clear();
+    $('#emptyState').style.display = '';
+    $('#sPassed').textContent = '0';
+    $('#sFailed').textContent = '0';
+    $('#sPending').textContent = '0';
+    $('#sResolving').textContent = '0';
+  } catch(e) {}
+});
+
+// ═══════════════════════════════════════════
+// DROPS MODULE
+// ═══════════════════════════════════════════
+
+let dropRunning = false;
+let dropAccounts = [];
+let dropCards = [];
+
+async function loadDropAccounts() {
+  try {
+    const res = await fetch('/api/drops/accounts');
+    const d = await res.json();
+    dropAccounts = d.accounts || [];
+    renderDropAccounts();
+    renderDropAccountSelect();
+  } catch(e) {}
+}
+
+async function loadDropCards() {
+  try {
+    const res = await fetch('/api/drops/cards');
+    const d = await res.json();
+    dropCards = d.cards || [];
+    renderDropCards();
+    renderDropCardSelect();
+  } catch(e) {}
+}
+
+async function loadDropConfig() {
+  try {
+    const res = await fetch('/api/drops/config');
+    const d = await res.json();
+    if (d.store) $('#dropStore').value = d.store;
+    if (d.productUrl) $('#dropProductUrl').value = d.productUrl;
+    if (d.queueUrl) $('#dropQueueUrl').value = d.queueUrl;
+    if (d.sizes && d.sizes.length) $('#dropSizes').value = d.sizes.join(', ');
+    if (d.taskCount) $('#dropTaskCount').value = d.taskCount;
+    if (d.accountId) $('#dropAccount').value = d.accountId;
+    if (d.cardId) $('#dropCard').value = d.cardId;
+    if (d.autoLogin !== undefined) $('#dropAutoLogin').checked = d.autoLogin;
+  } catch(e) {}
+}
+
+async function loadDropState() {
+  try {
+    const res = await fetch('/api/drops/state');
+    const d = await res.json();
+    if (d.running) { dropRunning = true; updateDropButtons(); }
+    if (d.stats) updateDropStats(d.stats);
+    if (d.results) d.results.forEach(r => addDropRow(r));
+  } catch(e) {}
+}
+
+function renderDropAccounts() {
+  const grid = $('#accountGrid');
+  if (!dropAccounts.length) {
+    grid.innerHTML = '<div style="font-size:12px;color:var(--text3)">Sin cuentas configuradas</div>';
+    return;
+  }
+  grid.innerHTML = dropAccounts.map(a => `
+    <div class="drop-item">
+      <div class="di-top">
+        <span class="di-label">${esc(a.email)}</span>
+        <span class="di-store ${esc(a.store)}">${esc(a.store)}</span>
+      </div>
+      <div class="di-detail">${esc(a.firstName)} ${esc(a.lastName)} · ${esc(a.rut || '--')}</div>
+      <div class="di-actions">
+        <button class="del" onclick="deleteAccount('${esc(a.id)}')">Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDropCards() {
+  const grid = $('#cardGrid');
+  if (!dropCards.length) {
+    grid.innerHTML = '<div style="font-size:12px;color:var(--text3)">Sin tarjetas configuradas</div>';
+    return;
+  }
+  grid.innerHTML = dropCards.map(c => `
+    <div class="drop-item">
+      <div class="di-top">
+        <span class="di-label">${esc(c.label || c.type)}</span>
+        <span class="di-store bold" style="background:var(--orange-dim);color:var(--orange)">${esc(c.type)}</span>
+      </div>
+      <div class="di-detail">${esc(c.number)} · ${esc(c.expiry)} · ${esc(c.holder)}</div>
+      <div class="di-actions">
+        <button class="del" onclick="deleteCard('${esc(c.id)}')">Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDropAccountSelect() {
+  const sel = $('#dropAccount');
+  sel.innerHTML = '<option value="">Seleccionar cuenta</option>' + dropAccounts.map(a =>
+    `<option value="${esc(a.id)}">${esc(a.email)} (${esc(a.store)})</option>`
+  ).join('');
+}
+
+function renderDropCardSelect() {
+  const sel = $('#dropCard');
+  sel.innerHTML = '<option value="">Sin tarjeta (manual)</option>' + dropCards.map(c =>
+    `<option value="${esc(c.id)}">${esc(c.label || c.type)} ${esc(c.number)}</option>`
+  ).join('');
+}
+
+// Account modal
+$('#addAccountBtn').addEventListener('click', () => {
+  $('#accEmail').value = '';
+  $('#accPassword').value = '';
+  $('#accFirstName').value = '';
+  $('#accLastName').value = '';
+  $('#accRut').value = '';
+  $('#accPhone').value = '';
+  $('#accAddress').value = '';
+  $('#accCity').value = '';
+  $('#accRegion').value = '';
+  $('#accZip').value = '';
+  $('#accountModal').classList.add('show');
+});
+$('#accCancel').addEventListener('click', () => $('#accountModal').classList.remove('show'));
+$('#accountModal').addEventListener('click', e => { if (e.target === $('#accountModal')) $('#accountModal').classList.remove('show'); });
+
+$('#accSave').addEventListener('click', async () => {
+  const email = $('#accEmail').value.trim();
+  const password = $('#accPassword').value;
+  if (!email || !password) { $('#accEmail').focus(); return; }
+  try {
+    await fetch('/api/drops/accounts', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        action: 'add', store: $('#accStore').value, email, password,
+        firstName: $('#accFirstName').value.trim(), lastName: $('#accLastName').value.trim(),
+        rut: $('#accRut').value.trim(), phone: $('#accPhone').value.trim(),
+        address: $('#accAddress').value.trim(), city: $('#accCity').value.trim(),
+        region: $('#accRegion').value.trim(), zip: $('#accZip').value.trim()
+      })
+    });
+    $('#accountModal').classList.remove('show');
+    loadDropAccounts();
+    toast('Cuenta agregada!');
+  } catch(e) { toast('Error al guardar'); }
+});
+
+async function deleteAccount(id) {
+  if (!confirm('Eliminar esta cuenta?')) return;
+  try {
+    await fetch('/api/drops/accounts', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'delete', id })
+    });
+    loadDropAccounts();
+  } catch(e) {}
+}
+
+// Card modal
+$('#addCardBtn').addEventListener('click', () => {
+  $('#cardLabel').value = '';
+  $('#cardNumber').value = '';
+  $('#cardExpiry').value = '';
+  $('#cardCvv').value = '';
+  $('#cardHolder').value = '';
+  $('#cardModal').classList.add('show');
+});
+$('#cardCancel').addEventListener('click', () => $('#cardModal').classList.remove('show'));
+$('#cardModal').addEventListener('click', e => { if (e.target === $('#cardModal')) $('#cardModal').classList.remove('show'); });
+
+$('#cardSave').addEventListener('click', async () => {
+  const number = $('#cardNumber').value.replace(/\s/g, '');
+  const cvv = $('#cardCvv').value.trim();
+  if (!number || number.length < 13) { $('#cardNumber').focus(); return; }
+  if (!cvv) { $('#cardCvv').focus(); return; }
+  try {
+    await fetch('/api/drops/cards', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        action: 'add', label: $('#cardLabel').value.trim(), number, cvv,
+        expiry: $('#cardExpiry').value.trim(), holder: $('#cardHolder').value.trim(),
+        type: $('#cardType').value
+      })
+    });
+    $('#cardModal').classList.remove('show');
+    loadDropCards();
+    toast('Tarjeta agregada!');
+  } catch(e) { toast('Error al guardar'); }
+});
+
+async function deleteCard(id) {
+  if (!confirm('Eliminar esta tarjeta?')) return;
+  try {
+    await fetch('/api/drops/cards', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ action: 'delete', id })
+    });
+    loadDropCards();
+  } catch(e) {}
+}
+
+// Drop execution
+function updateDropButtons() {
+  $('#dropStartBtn').disabled = dropRunning;
+  $('#dropStopBtn').disabled = !dropRunning;
+}
+
+function updateDropStats(s) {
+  $('#dActive').textContent = s.active || 0;
+  $('#dPassed').textContent = s.passed || 0;
+  $('#dPurchased').textContent = s.purchased || 0;
+  $('#dFailed').textContent = s.failed || 0;
+}
+
+function addDropRow(d) {
+  let row = document.querySelector(`#dropResultsBody tr[data-drop="${d.id}"]`);
+  if (row) {
+    row.querySelector('.dr-status').innerHTML = makeDropBadge(d.status, d.statusText);
+    row.querySelector('.dr-time').textContent = d.time;
+    if (d.url) row.querySelector('.dr-url').innerHTML = `<a href="${esc(d.url)}" target="_blank">${truncate(d.url,30)}</a>`;
+    return;
+  }
+  row = document.createElement('tr');
+  row.dataset.drop = d.id;
+  row.className = 'fade-in';
+  row.innerHTML = `
+    <td>${d.id}</td>
+    <td><span class="di-store ${esc(d.store)}" style="font-size:10px;padding:2px 6px;border-radius:8px">${esc(d.store)}</span></td>
+    <td class="dr-status">${makeDropBadge(d.status, d.statusText)}</td>
+    <td class="dr-time">${esc(d.time)}</td>
+    <td class="dr-url">${d.url ? `<a href="${esc(d.url)}" target="_blank">${truncate(d.url,30)}</a>` : '--'}</td>
+  `;
+  $('#dropResultsBody').appendChild(row);
+  $('#dropEmptyState').style.display = 'none';
+}
+
+function makeDropBadge(status, text) {
+  const colors = {
+    working: 'badge-working', queue: 'badge-queue', passed: 'badge-queue',
+    purchased: 'badge-passed', error: 'badge-error', code: 'badge-queue'
+  };
+  return `<span class="badge ${colors[status] || 'badge-working'}">${esc(text || status)}</span>`;
+}
+
+let pendingCodeTaskId = null;
+
+function showDropCodeBanner(taskId, email) {
+  pendingCodeTaskId = taskId;
+  const banner = $('#dropCodeBanner');
+  banner.style.display = '';
+  $('#dropCodeTitle').textContent = `Código requerido - Tarea #${taskId}`;
+  $('#dropCodeDesc').textContent = `Se envió un código de verificación a ${email}. Ingresa el código de 6 dígitos:`;
+  $('#dropCodeInput').value = '';
+  $('#dropCodeInput').focus();
+}
+
+function hideDropCodeBanner() {
+  $('#dropCodeBanner').style.display = 'none';
+  pendingCodeTaskId = null;
+}
+
+$('#dropCodeSubmitBtn').addEventListener('click', async () => {
+  const code = $('#dropCodeInput').value.trim();
+  if (!code || !pendingCodeTaskId) return;
+  try {
+    await fetch('/api/drops/code', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ taskId: pendingCodeTaskId, code })
+    });
+    hideDropCodeBanner();
+    toast('Código enviado!');
+  } catch(e) { alert('Error enviando código'); }
+});
+
+$('#dropCodeInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') $('#dropCodeSubmitBtn').click();
+});
+
+$('#dropStartBtn').addEventListener('click', async () => {
+  const store = $('#dropStore').value;
+  const productUrl = $('#dropProductUrl').value.trim();
+  if (!productUrl) { $('#dropProductUrl').focus(); return; }
+  const accountId = $('#dropAccount').value;
+  if (!accountId) { toast('Selecciona una cuenta'); return; }
+
+  const sizes = $('#dropSizes').value.split(',').map(s => s.trim()).filter(s => s);
+  try {
+    const res = await fetch('/api/drops/start', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        store, productUrl, sizes, accountId,
+        cardId: $('#dropCard').value,
+        queueUrl: $('#dropQueueUrl').value.trim(),
+        taskCount: parseInt($('#dropTaskCount').value) || 1,
+        autoLogin: $('#dropAutoLogin').checked
+      })
+    });
+    const d = await res.json();
+    if (d.error) { alert(d.error); return; }
+    dropRunning = true;
+    updateDropButtons();
+    toast('Drop iniciado!');
+  } catch(e) { alert('Error de conexion'); }
+});
+
+$('#dropStopBtn').addEventListener('click', async () => {
+  try { await fetch('/api/drops/stop', { method: 'POST' }); dropRunning = false; updateDropButtons(); } catch(e) {}
+});
+
+$('#dropClearBtn').addEventListener('click', async () => {
+  try {
+    await fetch('/api/drops/clear', { method: 'POST' });
+    $('#dropResultsBody').innerHTML = '';
+    $('#dropEmptyState').style.display = '';
+    updateDropStats({});
+  } catch(e) {}
+});
+
+// Drop SSE listeners are registered inside connectSSE
+
+// Init drops
+loadDropAccounts();
+loadDropCards();
+loadDropConfig();
+loadDropState();
+</script>
+</body>
+</html>

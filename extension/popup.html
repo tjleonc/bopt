@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;
+  --border:#30363d;--text:#f0f6fc;--dim:#8b949e;--dimmer:#484f58;
+  --green:#3fb950;--green-bg:rgba(63,185,80,.12);
+  --red:#f85149;--red-bg:rgba(248,81,73,.12);
+  --orange:#d29922;--blue:#58a6ff;
+  --radius:8px;
+}
+body{width:380px;min-height:200px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px}
+
+.header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.header svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.header h1{font-size:14px;font-weight:600;flex:1}
+.header .domain{font-size:11px;color:var(--dim);background:var(--bg3);padding:2px 8px;border-radius:10px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg2)}
+.tab{flex:1;padding:9px 12px;text-align:center;font-size:12px;font-weight:500;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+
+.panel{display:none;padding:14px 16px}
+.panel.active{display:block}
+
+label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;font-weight:500}
+
+.cookie-list{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);max-height:180px;overflow-y:auto;margin-bottom:10px}
+.cookie-list::-webkit-scrollbar{width:4px}
+.cookie-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.cookie-item{padding:7px 10px;border-bottom:1px solid rgba(48,54,61,.5);font-family:'Cascadia Code',Consolas,monospace;font-size:11px;display:flex;gap:6px;align-items:flex-start}
+.cookie-item:last-child{border-bottom:none}
+.cookie-name{color:var(--green);font-weight:600;white-space:nowrap;min-width:60px}
+.cookie-value{color:var(--dim);word-break:break-all;flex:1}
+.cookie-empty{padding:20px;text-align:center;color:var(--dimmer);font-size:12px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 16px;border-radius:var(--radius);border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .12s}
+.btn-green{background:var(--green);color:#0d1117}
+.btn-green:hover{filter:brightness(1.1)}
+.btn-outline{background:transparent;color:var(--dim);border:1px solid var(--border)}
+.btn-outline:hover{color:var(--text);border-color:var(--dimmer)}
+.btn-red{background:var(--red-bg);color:var(--red);border:1px solid transparent}
+.btn-red:hover{border-color:var(--red)}
+.btn+.btn{margin-top:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-family:'Cascadia Code',Consolas,monospace;font-size:11px;resize:vertical;min-height:80px;outline:none}
+textarea:focus{border-color:var(--green)}
+textarea::placeholder{color:var(--dimmer)}
+
+input[type="text"]{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-family:'Cascadia Code',Consolas,monospace;font-size:12px;outline:none;margin-bottom:10px}
+input[type="text"]:focus{border-color:var(--green)}
+input[type="text"]::placeholder{color:var(--dimmer)}
+
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row .btn{width:auto;flex:1}
+
+.toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--green);color:#0d1117;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+
+.stat{display:inline-flex;align-items:center;gap:4px;font-size:11px;margin-right:10px;color:var(--dim)}
+.stat .dot{width:6px;height:6px;border-radius:50%}
+
+.section{margin-bottom:14px}
+.section:last-child{margin-bottom:0}
+
+.sep{height:1px;background:var(--border);margin:12px 0}
+
+.help{font-size:11px;color:var(--dimmer);line-height:1.5;margin-top:6px}
+
+.format-info{font-size:11px;color:var(--dimmer);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.format-info code{background:var(--bg3);padding:1px 4px;border-radius:3px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+  <h1>Cookie Manager</h1>
+  <span class="domain" id="currentDomain">--</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="export">Exportar</div>
+  <div class="tab" data-tab="import">Importar</div>
+  <div class="tab" data-tab="auto">Auto</div>
+</div>
+
+<!-- Export Panel -->
+<div class="panel active" id="panel-export">
+  <div class="section">
+    <label>Cookies del sitio actual</label>
+    <div class="cookie-list" id="cookieList">
+      <div class="cookie-empty">Cargando...</div>
+    </div>
+    <div class="row">
+      <button class="btn btn-green" id="copyBtn">Copiar cookies</button>
+      <button class="btn btn-outline" id="refreshBtn">Refrescar</button>
+    </div>
+    <div class="stat"><span class="dot" style="background:var(--green)"></span> <span id="cookieCount">0</span> cookies</div>
+  </div>
+</div>
+
+<!-- Import Panel -->
+<div class="panel" id="panel-import">
+  <div class="section">
+    <label>URL destino</label>
+    <input type="text" id="importUrl" placeholder="https://queue.maidenforge.xyz/...">
+  </div>
+  <div class="section">
+    <label>Cookies (JSON)</label>
+    <div class="format-info">Formato: <code>[{"name":"..","value":"..","domain":".."}]</code></div>
+    <textarea id="importCookies" placeholder='Pegar cookies JSON aqui...'></textarea>
+  </div>
+  <button class="btn btn-green" id="injectBtn">Inyectar cookies y abrir</button>
+  <button class="btn btn-outline" id="injectOnlyBtn">Solo inyectar (sin abrir)</button>
+  <div class="sep"></div>
+  <div class="section">
+    <label>Limpiar cookies de un dominio</label>
+    <div class="row">
+      <input type="text" id="clearDomain" placeholder="maidenforge.xyz" style="margin:0;flex:2">
+      <button class="btn btn-red" id="clearBtn" style="flex:1">Limpiar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auto Panel -->
+<div class="panel" id="panel-auto">
+  <div class="section">
+    <label>Conexion al generador</label>
+    <input type="text" id="serverUrl" placeholder="http://localhost:3847" value="http://localhost:3847">
+    <button class="btn btn-green" id="connectBtn">Conectar</button>
+    <div class="help">
+      Se conecta al servidor del generador y recibe automaticamente las cookies cuando una sesion pasa la cola. Las inyecta en tu navegador y abre la URL de compra.
+    </div>
+  </div>
+  <div class="sep"></div>
+  <div class="section">
+    <label>Sesiones recibidas</label>
+    <div class="cookie-list" id="sessionList">
+      <div class="cookie-empty">Sin conexion</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+let currentCookies = [];
+let currentDomain = '';
+
+// ── Tabs ──
+$$('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.tab').forEach(t => t.classList.remove('active'));
+    $$('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    $(`#panel-${tab.dataset.tab}`).classList.add('active');
+  });
+});
+
+// ── Toast ──
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// ── Load current tab cookies ──
+async function loadCookies() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab || !tab.url) return;
+
+  try {
+    const url = new URL(tab.url);
+    currentDomain = url.hostname;
+    $('#currentDomain').textContent = currentDomain;
+
+    const baseDomain = currentDomain.split('.').slice(-2).join('.');
+
+    chrome.runtime.sendMessage(
+      { action: 'getCookies', domain: baseDomain },
+      (response) => {
+        if (chrome.runtime.lastError) {
+          $('#cookieList').innerHTML = '<div class="cookie-empty">Error al cargar cookies</div>';
+          return;
+        }
+        currentCookies = response.cookies || [];
+        renderCookies();
+      }
+    );
+  } catch(e) {
+    $('#currentDomain').textContent = 'No disponible';
+    $('#cookieList').innerHTML = '<div class="cookie-empty">URL no valida</div>';
+  }
+}
+
+function renderCookies() {
+  const list = $('#cookieList');
+  $('#cookieCount').textContent = currentCookies.length;
+
+  if (currentCookies.length === 0) {
+    list.innerHTML = '<div class="cookie-empty">No hay cookies para este dominio</div>';
+    return;
+  }
+
+  list.innerHTML = currentCookies.map(c => `
+    <div class="cookie-item">
+      <span class="cookie-name">${esc(c.name)}</span>
+      <span class="cookie-value">${esc(truncate(c.value, 60))}</span>
+    </div>
+  `).join('');
+}
+
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s || '';
+  return d.innerHTML;
+}
+
+function truncate(s, n) {
+  return s && s.length > n ? s.substring(0, n) + '...' : (s || '');
+}
+
+// ── Copy cookies ──
+$('#copyBtn').addEventListener('click', () => {
+  if (currentCookies.length === 0) { toast('No hay cookies'); return; }
+
+  const exportData = currentCookies.map(c => ({
+    name: c.name,
+    value: c.value,
+    domain: c.domain,
+    path: c.path,
+    secure: c.secure,
+    httpOnly: c.httpOnly,
+    sameSite: c.sameSite,
+    expirationDate: c.expirationDate
+  }));
+
+  navigator.clipboard.writeText(JSON.stringify(exportData, null, 2))
+    .then(() => toast(`${currentCookies.length} cookies copiadas`))
+    .catch(() => toast('Error al copiar'));
+});
+
+$('#refreshBtn').addEventListener('click', loadCookies);
+
+// ── Import cookies ──
+$('#injectBtn').addEventListener('click', () => injectCookies(true));
+$('#injectOnlyBtn').addEventListener('click', () => injectCookies(false));
+
+async function injectCookies(openTab) {
+  const raw = $('#importCookies').value.trim();
+  const targetUrl = $('#importUrl').value.trim();
+
+  if (!raw) { toast('Pegar cookies primero'); return; }
+
+  let cookies;
+  try {
+    cookies = JSON.parse(raw);
+    if (!Array.isArray(cookies)) throw new Error('not array');
+  } catch(e) {
+    toast('JSON invalido');
+    return;
+  }
+
+  chrome.runtime.sendMessage(
+    { action: 'setCookies', cookies },
+    (response) => {
+      if (chrome.runtime.lastError || response?.error) {
+        toast('Error al inyectar');
+        return;
+      }
+      toast(`${response.count} cookies inyectadas`);
+
+      if (openTab && targetUrl) {
+        chrome.tabs.create({ url: targetUrl });
+      }
+    }
+  );
+}
+
+// ── Clear cookies ──
+$('#clearBtn').addEventListener('click', () => {
+  const domain = $('#clearDomain').value.trim();
+  if (!domain) { toast('Ingresar dominio'); return; }
+
+  chrome.runtime.sendMessage(
+    { action: 'clearCookies', domain },
+    (response) => {
+      if (response?.ok) toast('Cookies limpiadas');
+      else toast('Error');
+    }
+  );
+});
+
+// ── Auto-connect to generator ──
+let eventSource = null;
+
+$('#connectBtn').addEventListener('click', () => {
+  const serverUrl = $('#serverUrl').value.trim();
+  if (!serverUrl) return;
+
+  if (eventSource) { eventSource.close(); eventSource = null; }
+
+  try {
+    eventSource = new EventSource(serverUrl + '/events');
+
+    eventSource.onopen = () => {
+      $('#connectBtn').textContent = 'Conectado';
+      $('#connectBtn').style.background = 'var(--green-bg)';
+      $('#connectBtn').style.color = 'var(--green)';
+      $('#sessionList').innerHTML = '<div class="cookie-empty">Escuchando sesiones...</div>';
+      toast('Conectado al generador');
+    };
+
+    eventSource.addEventListener('result', (e) => {
+      const data = JSON.parse(e.data);
+      if (data.status === 'passed' && data.url) {
+        addSession(data);
+      }
+    });
+
+    eventSource.onerror = () => {
+      $('#connectBtn').textContent = 'Reconectando...';
+      $('#connectBtn').style.background = 'var(--red-bg)';
+      $('#connectBtn').style.color = 'var(--red)';
+    };
+  } catch(e) {
+    toast('Error de conexion');
+  }
+});
+
+function addSession(data) {
+  const list = $('#sessionList');
+  if (list.querySelector('.cookie-empty')) list.innerHTML = '';
+
+  const item = document.createElement('div');
+  item.className = 'cookie-item';
+  item.style.cursor = 'pointer';
+  item.innerHTML = `
+    <span class="cookie-name" style="color:var(--green)">#${esc(String(data.id))}</span>
+    <span class="cookie-value" style="color:var(--text)">${esc(truncate(data.url, 45))}</span>
+  `;
+  item.addEventListener('click', () => {
+    chrome.tabs.create({ url: data.url });
+    toast('Abriendo sesion...');
+  });
+  list.prepend(item);
+  toast(`Sesion #${data.id} paso la cola!`);
+}
+
+// ── Init ──
+loadCookies();
+</script>
+</body>
+</html>

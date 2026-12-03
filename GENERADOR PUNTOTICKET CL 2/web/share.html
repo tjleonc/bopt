@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ticketomi - Sesión compartida</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e13;--card:#111820;--accent:#22c55e;--accent2:#16a34a;--red:#ef4444;--yellow:#eab308;--ink:#e2e8f0;--ink2:#94a3b8;--border:#1e293b}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{text-align:center;max-width:420px;padding:2rem}
+.logo{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem}
+.logo span{color:var(--accent)}
+.subtitle{color:var(--ink2);font-size:.9rem;margin-bottom:2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem}
+.countdown{font-size:4rem;font-weight:700;color:var(--accent);line-height:1;margin:.5rem 0}
+.status-text{font-size:1rem;color:var(--ink2);margin-top:.5rem}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:1rem auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.check{color:var(--accent);font-size:3rem;margin:.5rem 0}
+.error-icon{color:var(--red);font-size:3rem;margin:.5rem 0}
+.warn-icon{color:var(--yellow);font-size:3rem;margin:.5rem 0}
+.ext-link{display:inline-block;margin-top:1rem;padding:.6rem 1.5rem;background:var(--accent);color:#000;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;transition:background .2s}
+.ext-link:hover{background:var(--accent2)}
+.footer{color:var(--ink2);font-size:.75rem;margin-top:2rem;opacity:.6}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">ticket<span>omi</span></div>
+  <div class="subtitle">Sesión de fila compartida</div>
+
+  <div class="card" id="card-loading">
+    <div class="spinner"></div>
+    <div class="status-text">Buscando extensión...</div>
+  </div>
+
+  <div class="card hidden" id="card-countdown">
+    <div class="status-text">Inyectando sesión en</div>
+    <div class="countdown" id="countdown">5</div>
+    <div class="status-text">segundos</div>
+  </div>
+
+  <div class="card hidden" id="card-injecting">
+    <div class="spinner"></div>
+    <div class="status-text">Inyectando cookies...</div>
+  </div>
+
+  <div class="card hidden" id="card-success">
+    <div class="check">&#10003;</div>
+    <div class="status-text">¡Sesión inyectada! Redirigiendo...</div>
+  </div>
+
+  <div class="card hidden" id="card-no-ext">
+    <div class="warn-icon">&#9888;</div>
+    <div class="status-text">Extensión ticketomi no detectada</div>
+    <p style="color:var(--ink2);font-size:.85rem;margin-top:.8rem">
+      Necesitas la extensión de Chrome para recibir sesiones compartidas.
+    </p>
+  </div>
+
+  <div class="card hidden" id="card-error">
+    <div class="error-icon">&#10007;</div>
+    <div class="status-text" id="error-msg">Error</div>
+  </div>
+
+  <div class="card hidden" id="card-expired">
+    <div class="error-icon">&#8987;</div>
+    <div class="status-text">Sesión Expirada</div>
+    <p style="color:var(--ink2);font-size:.85rem;margin-top:.8rem">
+      Este link ya no es válido. Los links expiran a los 30 minutos.
+    </p>
+  </div>
+
+  <div class="footer">ticketomi &middot; sistema de sesiones compartidas</div>
+</div>
+
+<script>
+(function() {
+  const TOKEN = '{{TOKEN}}';
+  const STATUS = '{{STATUS}}';
+  const API_BASE = '{{API_BASE}}';
+
+  const cards = document.querySelectorAll('.card');
+  function showCard(id) {
+    cards.forEach(c => c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  if (STATUS === 'expired' || STATUS === 'used') {
+    showCard('card-expired');
+    return;
+  }
+  if (STATUS === 'not_found') {
+    showCard('card-expired');
+    return;
+  }
+
+  let extensionReady = false;
+
+  window.addEventListener('message', function(e) {
+    if (e.source !== window) return;
+
+    if (e.data && e.data.type === 'TICKETOMI_EXTENSION_READY') {
+      extensionReady = true;
+      startCountdown();
+    }
+
+    if (e.data && e.data.type === 'TICKETOMI_INJECTION_SUCCESS') {
+      showCard('card-success');
+      setTimeout(function() {
+        window.location.href = e.data.targetUrl;
+      }, 1500);
+    }
+
+    if (e.data && e.data.type === 'TICKETOMI_INJECTION_ERROR') {
+      showCard('card-error');
+      document.getElementById('error-msg').textContent = e.data.error || 'Error desconocido';
+    }
+  });
+
+  window.postMessage({ type: 'TICKETOMI_PAGE_READY' }, '*');
+
+  setTimeout(function() {
+    if (!extensionReady) {
+      showCard('card-no-ext');
+    }
+  }, 2000);
+
+  function startCountdown() {
+    showCard('card-countdown');
+    let count = 5;
+    const el = document.getElementById('countdown');
+    const iv = setInterval(function() {
+      count--;
+      el.textContent = count;
+      if (count <= 0) {
+        clearInterval(iv);
+        showCard('card-injecting');
+        window.postMessage({
+          type: 'TICKETOMI_INJECT_COOKIES',
+          token: TOKEN,
+          apiBase: API_BASE
+        }, '*');
+      }
+    }, 1000);
+  }
+})();
+</script>
+</body>
+</html>

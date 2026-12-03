@@ -1,0 +1,22 @@
+{
+  "captcha_provider": "capsolver",
+  "capsolver_api_key": "CAP-367DB11A572BBDC4BFD1AAF08D0F61CBA4424FACB8634EBBA902CE5C0F2EE460",
+  "capMonster_api_key": "",
+  "webhook_url": "",
+  "log_mode": true,
+  "queue_url": "https://www.puntoticket.com/queue/enqueue/GLO219?cal=1\u0026ct=2\u0026key=9A4D8499-ED6F-4B9C-86DC-3420BEBC32CD",
+  "layout_name": "Don Omar",
+  "layout_version": "170198460269",
+  "queueKey": "7TP5X27DfwNuTigen+ahgmhI84eRaFvwDVedaD7Mp/c=",
+  "challenges": [
+    "recaptcha",
+    "proofofwork"
+  ],
+  "startTime": null,
+  "queueFilter": 7000,
+  "taskCount": 3,
+  "eventId": "GLO219",
+  "thumbnail_url": "https://static.puntoticket.com/especiales/pls009_luis-miguel/img/luismiguel__desktop.png",
+  "param": "\u0026cid=es-CL\u0026t_cal=9\u0026t_ct=34",
+  "active_proxy_set": "iproyal"
+}
